@@ -19,25 +19,17 @@
 }
 
 .videoContainer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   margin: 0 auto;
-  @media (min-width: 769px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-  }
 }
 
 .videoWrapper {
   flex: 1;
   width: 100%;
   min-width: 0;
-  grid-column: 1 / -1;
-  grid-row: 1;
 }
 
 .videoResponsive {
@@ -128,22 +120,23 @@
 }
 
 @media (max-width: 768px) {
+  .videoContainer {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .videoWrapper {
+    order: -1;
+    flex-basis: 100%;
+  }
+
   .videoNavButton {
-    grid-row: 2;
     margin: 0;
     border: 0.15rem solid #000;
     border-right-width: 0.4rem;
     border-bottom-width: 0.4rem;
     opacity: 1;
     color: #000;
-  }
-
-  .videoNavButton:first-of-type {
-    justify-self: end;
-  }
-
-  .videoNavButton:last-of-type {
-    justify-self: start;
   }
 
   .videoNavButton:active {
