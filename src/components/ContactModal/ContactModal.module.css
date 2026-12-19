@@ -21,8 +21,8 @@
 
 .stickyButton {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+  right: max(1rem, env(safe-area-inset-right));
   z-index: 100;
   font-family: monospace;
   font-size: 0.85rem;
@@ -40,6 +40,19 @@
   cursor: pointer;
   animation: buttonFloat 2.8s ease-in-out infinite;
   transition: background 0.2s ease, color 0.2s ease, border-width 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .stickyButton {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickyButton {
+    animation: none;
+  }
 }
 
 .stickyButton:hover {
@@ -69,6 +82,9 @@
   padding: 2.5rem;
   max-width: 460px;
   width: 100%;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
   position: relative;
   font-family: monospace;
   border-top: 0.15rem solid #000;
@@ -76,15 +92,20 @@
   border-right: 0.8rem solid #000;
   border-bottom: 0.8rem solid #000;
   animation: slideUp 0.25s ease;
+  @media (max-width: 480px) {
+    padding: 2rem 1.25rem 1.5rem;
+  }
 }
 
 .closeButton {
   position: absolute;
-  top: 0.75rem;
-  right: 1rem;
+  top: 0.25rem;
+  right: 0.25rem;
   background: none;
   border: none;
   font-size: 1.5rem;
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   line-height: 1;
   color: #000;
@@ -133,7 +154,7 @@
 .form input,
 .form textarea {
   font-family: monospace;
-  font-size: 0.95rem;
+  font-size: 1rem;
   border: none;
   border-bottom: 1px solid #ccc;
   padding: 0.4rem 0;

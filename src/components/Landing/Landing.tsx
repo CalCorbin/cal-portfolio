@@ -22,11 +22,16 @@ const Landing = () => {
           senior software engineer
         </div>
         <div className={styles.social}>
-          <a data-testid="cal-email" href="mailto:calcorbin@gmail.com">
+          <a
+            data-testid="cal-email"
+            aria-label="Email Cal"
+            href="mailto:calcorbin@gmail.com"
+          >
             <FontAwesomeIcon size="2x" icon={faEnvelope} />
           </a>
           <a
             data-testid="cal-linkedin"
+            aria-label="Cal on LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.linkedin.com/in/calcorbin/"
@@ -35,6 +40,7 @@ const Landing = () => {
           </a>
           <a
             data-testid="cal-github"
+            aria-label="Cal on GitHub"
             target="_blank"
             rel="noopener noreferrer"
             href="https://github.com/CalCorbin"
@@ -43,6 +49,7 @@ const Landing = () => {
           </a>
           <a
             data-testid="cal-discord"
+            aria-label="Cal on Discord"
             target="_blank"
             rel="noopener noreferrer"
             href="https://discord.com/users/102269541530218496"
