@@ -1,6 +1,8 @@
 import { useState } from 'react';
+
 import styles from './Chip.module.css';
-import { ChipProps } from '../../types/ChipProps';
+
+import type { ChipProps } from '../../types/ChipProps';
 
 const Chip = ({ label, selectedFilters, setSelectedFilters }: ChipProps) => {
   const [active, setActive] = useState(selectedFilters.includes(label));

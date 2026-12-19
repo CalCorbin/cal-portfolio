@@ -21,8 +21,9 @@ Cypress.Commands.add('assertGithubReadmeLoaded', (title: string) => {
         );
       } else {
         // If no rate limit message, proceed with original assertions
-        cy.get('div[id="repository-container-header"]').should('be.visible');
-        cy.contains('a', title).should('be.visible');
+        cy.get('[data-testid="repo-name-link"]')
+          .should('be.visible')
+          .and('have.text', title);
       }
     });
   });

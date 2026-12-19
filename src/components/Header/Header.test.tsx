@@ -1,5 +1,6 @@
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
+import React from 'react';
+
 import '@testing-library/jest-dom';
 import Header from './Header';
 
@@ -20,7 +21,7 @@ describe('<Header />', () => {
     expect(screen.getByText(initialProps.title)).toBeInTheDocument();
   });
 
-  it('should render link passed in', async () => {
+  it('should render link passed in', () => {
     prepareComponent();
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
@@ -28,7 +29,7 @@ describe('<Header />', () => {
     );
   });
 
-  it('should render aria-label for link', async () => {
+  it('should render aria-label for link', () => {
     prepareComponent();
     expect(screen.getByRole('link')).toHaveAttribute(
       'aria-label',
@@ -36,19 +37,19 @@ describe('<Header />', () => {
     );
   });
 
-  it('should render the GitHub icon', async () => {
+  it('should render the GitHub icon', () => {
     prepareComponent();
     expect(screen.getByTestId('code-sample-link')).toBeInTheDocument();
   });
 
-  it('should default to black text', async () => {
+  it('should default to black text', () => {
     prepareComponent();
     expect(screen.getByText(initialProps.title)).toHaveStyle(
       'color: rgb(0, 0, 0)'
     );
   });
 
-  it('should render white text when useDarkMode is true', async () => {
+  it('should render white text when useDarkMode is true', () => {
     prepareComponent({ ...initialProps, useDarkMode: true });
     expect(screen.getByText(initialProps.title)).toHaveStyle(
       'color: rgb(255, 255, 255)'

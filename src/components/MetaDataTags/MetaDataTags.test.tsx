@@ -1,4 +1,5 @@
 import { cleanup, render } from '@testing-library/react';
+
 import MetaDataTags from './MetaDataTags';
 
 describe('MetaDataTags', () => {

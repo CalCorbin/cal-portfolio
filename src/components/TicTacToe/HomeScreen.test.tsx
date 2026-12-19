@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import HomeScreen from './HomeScreen';
 
@@ -58,7 +59,6 @@ describe('Homescreen', () => {
   it('when match button is clicked, should load match screen, then tictactoe screen', async () => {
     setup();
 
-    // Select player
     const playerX = screen.getByText('X');
     let playerXUnderline = screen.getByTestId('player-x-underline');
     playerX.click();
@@ -67,14 +67,12 @@ describe('Homescreen', () => {
       expect(playerXUnderline).toHaveClass('active');
     });
 
-    // Click match button
     const matchButton = screen.getByText('MATCH ME WITH MY OPPONENT');
     matchButton.click();
     await waitFor(() => {
       expect(screen.getByTestId('match-screen')).toBeInTheDocument();
     });
 
-    // Load tictactoe screen
     await waitFor(
       () => {
         expect(screen.getByTestId('tictactoe-screen')).toBeInTheDocument();

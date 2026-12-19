@@ -1,19 +1,19 @@
-import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import ArtCard from '../ArtCard/ArtCard';
+import { useState } from 'react';
+
+import useArtworkSearch from '../../../hooks/useArtworkSearch';
+import FilterChips from '../FilterChips/FilterChips';
 import NavBar from '../NavBar/NavBar';
-import CardSkeleton from '../CardSkeleton/CardSkeleton';
-import NoResults from './NoResults/NoResults';
 import Pagination from '../Pagination/Pagination';
 import ErrorResults from './ErrorResults/ErrorResults';
-import FilterChips from '../FilterChips/FilterChips';
-import useArtworkSearch from '../../../hooks/useArtworkSearch';
-import { ArtProps } from '../types/ArticApi';
+import ResultCards from './ResultCards/ResultCards';
 import styles from './SearchResults.module.css';
+
+import type { Dispatch, SetStateAction } from 'react';
 
 const SearchResults = () => {
   const searchParams = useSearchParams();
-  const query = searchParams.get('q') || '';
+  const query = searchParams.get('q') ?? '';
   const page = Number(searchParams.get('page')) || 1;
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const router = useRouter();
@@ -23,19 +23,14 @@ const SearchResults = () => {
     page,
     selectedFilters
   );
-  const art = data?.data ? data.data : [];
-  const pagination = data?.pagination;
 
-  useEffect(() => {
-    if (page !== 1) {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set('page', '1');
-      console.log('test');
-
-      // Navigate to page 1 of the new results
-      router.push(`?${params.toString()}`);
-    }
-  }, [selectedFilters]);
+  const changeFilters: Dispatch<SetStateAction<string[]>> = (update) => {
+    setSelectedFilters(update);
+    if (page === 1) return;
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', '1');
+    router.push(`?${params.toString()}`);
+  };
 
   if (isError) return <ErrorResults />;
 
@@ -44,29 +39,15 @@ const SearchResults = () => {
       <NavBar />
       <FilterChips
         selectedFilters={selectedFilters}
-        setSelectedFilters={setSelectedFilters}
+        setSelectedFilters={changeFilters}
       />
       <div className={styles.resultContainer}>
-        {isLoading || isFetching ? (
-          <CardSkeleton />
-        ) : art.length ? (
-          art.map((item: ArtProps) => (
-            <ArtCard
-              key={item.id}
-              id={item.id}
-              title={item.title}
-              artist_title={item.artist_title}
-              artist_id={item.artist_id}
-              image_id={item?.image_id}
-              thumbnail={item?.thumbnail}
-              artwork_type_title={item.artwork_type_title}
-            />
-          ))
-        ) : (
-          <NoResults />
-        )}
+        <ResultCards
+          art={data?.data ?? []}
+          isLoading={isLoading || isFetching}
+        />
       </div>
-      <Pagination page={page} pagination={pagination} />
+      <Pagination page={page} pagination={data?.pagination} />
     </div>
   );
 };

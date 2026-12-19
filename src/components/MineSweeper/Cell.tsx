@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+
 import styles from './Cell.module.css';
 
-type CellProps = {
+interface CellProps {
   cellId: string;
   isMine: boolean;
   neighbourCount: number;
@@ -11,6 +12,11 @@ type CellProps = {
   onClick: () => void;
   revealEmptyCells: () => void;
   shouldReveal: boolean;
+}
+
+const revealedContent = (isMine: boolean, neighbourCount: number) => {
+  if (isMine) return '💣';
+  return neighbourCount > 0 ? neighbourCount : ' ';
 };
 
 const Cell = ({
@@ -24,42 +30,26 @@ const Cell = ({
   revealEmptyCells,
   shouldReveal,
 }: CellProps) => {
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
   const [isFlagged, setIsFlagged] = useState(false);
+  const isRevealed = isClicked || shouldReveal || isGameOver;
 
-  /**
-   * Handle click on cell, this will reveal the cell.
-   * @param e {React.MouseEvent} - Mouse event
-   */
   const handleClick = (e: React.MouseEvent) => {
     if (isFlagged) return;
     e.preventDefault();
     onClick();
     revealEmptyCells();
-    setIsRevealed(true);
+    setIsClicked(true);
     if (isMine && !isFirstClick) {
       setIsGameOver(true);
     }
   };
 
-  /**
-   * Handle right click on cell, this will flag the cell.
-   * @param e {React.MouseEvent} - Mouse event
-   */
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
     if (isRevealed) return;
     setIsFlagged(!isFlagged);
   };
-
-  useEffect(() => {
-    if (shouldReveal) {
-      setIsRevealed(true);
-    }
-    if (isGameOver) {
-      setIsRevealed(true);
-    }
-  }, [isGameOver, shouldReveal]);
 
   const classNames = [
     styles['mine-cell'],
@@ -73,13 +63,11 @@ const Cell = ({
       data-testid="board-cell"
       type="button"
       className={classNames}
-      onClick={(e) => handleClick(e)}
-      onContextMenu={(e) => handleContextMenu(e)}
+      onClick={handleClick}
+      onContextMenu={handleContextMenu}
     >
-      {isFlagged && '🚩'}
-      {isRevealed && isMine && '💣'}
-      {isRevealed && !isMine && neighbourCount > 0 && neighbourCount}
-      {isRevealed && !isMine && neighbourCount === 0 && ' '}
+      {isFlagged ? '🚩' : null}
+      {isRevealed ? revealedContent(isMine, neighbourCount) : null}
     </button>
   );
 };

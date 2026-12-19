@@ -1,43 +1,50 @@
-import { useState, useEffect } from 'react';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
+import { useSyncExternalStore } from 'react';
+
 import Header from '../../components/Header/Header';
 import styles from './HexClock.module.css';
 
+interface ColorApiResponse {
+  name: { value: string };
+}
+
+const padToTwoDigits = (value: number) => String(value).padStart(2, '0');
+
+const readTime = () => {
+  const now = new Date();
+  return [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map(padToTwoDigits)
+    .join(':');
+};
+
+const readServerTime = () => null;
+
+const subscribeToSeconds = (onTick: () => void) => {
+  const interval = setInterval(onTick, 1000);
+  return () => {
+    clearInterval(interval);
+  };
+};
+
+const fetchColorName = async (hex: string) => {
+  const response = await fetch(`https://www.thecolorapi.com/id?hex=${hex}`);
+  const data = (await response.json()) as ColorApiResponse;
+  return data.name.value;
+};
+
 const HexClock = () => {
-  const [time, setTime] = useState<string>();
-  const [hex, setHex] = useState<string | null>(null);
-  const [colorName, setColorName] = useState('n/a');
-
-  useEffect(() => {
-    const setUpTime = () => {
-      const date = new Date();
-      let hours: number | string = date.getHours();
-      let minutes: number | string = date.getMinutes();
-      let seconds: number | string = date.getSeconds();
-
-      if (hours <= 9) hours = `0${hours}`;
-      if (minutes <= 9) minutes = `0${minutes}`;
-      if (seconds <= 9) seconds = `0${seconds}`;
-
-      setTime(`${hours}:${minutes}:${seconds}`);
-      setHex(`${hours}${minutes}${seconds}`);
-
-      document.body.style.background = `#${hex}`;
-    };
-
-    const fetchColorName = async () => {
-      const response = await fetch(`https://www.thecolorapi.com/id?hex=${hex}`);
-      const data = await response.json();
-      setColorName(data.name.value);
-    };
-
-    setUpTime();
-    fetchColorName();
-    const timer = setTimeout(setUpTime, 1000);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [time]);
+  const time = useSyncExternalStore<string | null>(
+    subscribeToSeconds,
+    readTime,
+    readServerTime
+  );
+  const hex = time?.replaceAll(':', '');
+  const { data: colorName = 'n/a' } = useQuery({
+    queryKey: ['colorName', hex],
+    queryFn: hex ? () => fetchColorName(hex) : skipToken,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  });
 
   return (
     <div
@@ -45,6 +52,7 @@ const HexClock = () => {
       id="hex"
       className={styles['hexclock-page']}
     >
+      {hex ? <style>{`body { background: #${hex}; }`}</style> : null}
       <Header
         title="HexClock"
         repoLink="https://github.com/CalCorbin/cal-portfolio/blob/main/src/components/HexClock/HexClock.tsx"

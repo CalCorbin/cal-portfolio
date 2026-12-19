@@ -1,123 +1,59 @@
-import { useState, useEffect, useRef } from 'react';
-import CATPHRASES from '../../constants/catPhrases';
+import { useRef, useState } from 'react';
+
 import Header from '../../components/Header/Header';
-import MetaDataTags from '../MetaDataTags/MetaDataTags';
+import CATPHRASES from '../../constants/catPhrases';
 import PROJECTS from '../../constants/projects';
+import ROUTES from '../../constants/routes';
+import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './CatChat.module.css';
+import ChatForm from './ChatForm';
+import ChatMessages from './ChatMessages';
 
-const catChatData = PROJECTS[4];
+import type { ChatAuthor, ChatMessage } from './types';
 
-interface ChatMessage {
-  author: string;
-  message: string;
-  timestamp: string;
-}
+const catChatData = PROJECTS.find((project) => project.link === ROUTES.CATCHAT);
 
-function randomInt(value: number) {
-  return Math.floor(Math.random() * value);
-}
+const CAT_REPLY_DELAY_MS = 2000;
+
+const randomInt = (value: number) => Math.floor(Math.random() * value);
 
 const CatChat = () => {
-  const [draftMessage, setDraftMessage] = useState('');
-  const [sending, setSending] = useState(false);
   const [chat, setChat] = useState<ChatMessage[]>([]);
-  const messagesEndRef = useRef<null | HTMLDivElement>(null);
+  const pendingCatReply = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const scrollToBottom = () => {
-    messagesEndRef?.current?.scrollIntoView({
-      behavior: 'smooth',
-    });
+  const addMessage = (author: ChatAuthor, message: string) => {
+    const timestamp = new Date().toLocaleTimeString('en-US');
+    setChat((history) => [
+      ...history,
+      { id: history.length, author, message, timestamp },
+    ]);
   };
 
-  useEffect(() => {
-    scrollToBottom();
-    let timer: NodeJS.Timeout;
-    if (sending) {
-      timer = setTimeout(() => {
-        setChat((chatHistory) => [
-          ...chatHistory,
-          {
-            author: 'Cat',
-            message: CATPHRASES[randomInt(CATPHRASES.length)],
-            timestamp: new Date().toLocaleTimeString('en-US'),
-          },
-        ]);
-      }, 2000);
-      setSending(false);
-    }
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [chat]);
-
-  const sendMessage = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const messageSent = {
-      author: 'You',
-      message: draftMessage,
-      timestamp: new Date().toLocaleTimeString('en-US'),
-    };
-
-    setSending(true);
-    setChat((chatHistory) => [...chatHistory, messageSent]);
-    setDraftMessage('');
+  const sendMessage = (message: string) => {
+    addMessage('You', message);
+    clearTimeout(pendingCatReply.current);
+    pendingCatReply.current = setTimeout(() => {
+      addMessage('Cat', CATPHRASES[randomInt(CATPHRASES.length)]);
+    }, CAT_REPLY_DELAY_MS);
   };
 
   return (
     <div data-testid="cat-chat-page" className={styles['cat-chat-page']}>
-      <MetaDataTags
-        title={catChatData.title}
-        description={catChatData.description}
-        image={catChatData.img}
-        url={`https://calcorbin.com${catChatData.link}`}
-      />
+      {catChatData ? (
+        <MetaDataTags
+          title={catChatData.title}
+          description={catChatData.description}
+          image={catChatData.img}
+          url={`https://calcorbin.com${catChatData.link}`}
+        />
+      ) : null}
       <Header
         title="Cat Chat"
         repoLink="https://github.com/CalCorbin/cal-portfolio/blob/main/src/components/CatChat/CatChat.tsx"
       />
       <div className={styles['chat-container']}>
-        <div className={styles.messages}>
-          {chat.length >= 1 ? (
-            chat.map((chatMessage, index) => (
-              <div
-                key={`${chatMessage.author}_${randomInt(9000)}`}
-                className={`${styles.message} ${
-                  chatMessage.author === 'You' ? styles.sender : styles.cat
-                }`}
-                data-testid={`${chatMessage.author}-${index}`}
-              >
-                {chatMessage.message}
-                <div>
-                  Sent by {chatMessage.author} at {chatMessage.timestamp}
-                </div>
-              </div>
-            ))
-          ) : (
-            <div>Say something to the cat...</div>
-          )}
-          <div ref={messagesEndRef} />
-        </div>
-        <form onSubmit={sendMessage}>
-          <hr />
-          <div className={styles['chat-input']}>
-            <input
-              type="text"
-              value={draftMessage}
-              placeholder="Press enter to send..."
-              onChange={(e) => setDraftMessage(e.target.value)}
-              data-testid="chat-input"
-            />
-            <button
-              type="submit"
-              disabled={draftMessage.length <= 0}
-              data-testid="send-button"
-            >
-              Send
-            </button>
-          </div>
-        </form>
+        <ChatMessages chat={chat} />
+        <ChatForm onSend={sendMessage} />
       </div>
     </div>
   );

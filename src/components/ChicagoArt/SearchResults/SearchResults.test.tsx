@@ -1,11 +1,13 @@
-import React from 'react';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import SearchResults from './SearchResults';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import React from 'react';
+import '@testing-library/jest-dom';
+
 import useArtworkSearch from '../../../hooks/useArtworkSearch';
 import useArtworkTypes from '../../../hooks/useArtworkTypes';
-import { QueryResults } from '../types/QueryResults';
+import SearchResults from './SearchResults';
+
+import type { QueryResults } from '../types/QueryResults';
 
 const mockedUseArtworkSearch = useArtworkSearch as jest.Mock;
 const mockedUseArtworkTypes = useArtworkTypes as jest.Mock;
@@ -74,7 +76,7 @@ describe('<SearchResults />', () => {
     jest.clearAllMocks();
   });
 
-  it('should render card skeletons when page is loading', async () => {
+  it('should render card skeletons when page is loading', () => {
     setup({
       data: { data: [] },
       isLoading: true,
@@ -121,9 +123,7 @@ describe('<SearchResults />', () => {
       isError: false,
     });
 
-    // Wait for data to render
     await waitFor(() => {
-      // Assert art is rendered
       expect(screen.getByText(mockedArt[0].title)).toBeInTheDocument();
       expect(screen.getByText(mockedArt[1].title)).toBeInTheDocument();
       expect(
@@ -135,7 +135,7 @@ describe('<SearchResults />', () => {
     });
   });
 
-  it('should render pagination when there are enough results', async () => {
+  it('should render pagination when there are enough results', () => {
     setup({
       data: {
         data: mockedArt,
@@ -152,7 +152,7 @@ describe('<SearchResults />', () => {
     expect(screen.getByLabelText('pagination')).toBeInTheDocument();
   });
 
-  it('should not render pagination when there is not enough results', async () => {
+  it('should not render pagination when there is not enough results', () => {
     setup({
       data: {
         data: mockedArt,
@@ -173,7 +173,6 @@ describe('<SearchResults />', () => {
       isError: false,
     });
 
-    // Wait for data to render
     await waitFor(() => {
       expect(screen.getByText('No results found')).toBeInTheDocument();
     });
@@ -187,14 +186,12 @@ describe('<SearchResults />', () => {
       isError: false,
     });
 
-    // Wait for data to render
     await waitFor(() => {
       expect(screen.getByText('No results found')).toBeInTheDocument();
     });
   });
 
-  it('should navigate to page 1 when selectedFilters changes and current page is not 1', async () => {
-    // [Step 1] Set up search params to simulate being on page 2
+  it('should navigate to page 1 when selectedFilters changes and current page is not 1', () => {
     mockSearchParams.set('page', '2');
     mockSearchParams.set('q', 'test query');
     setup({
@@ -203,14 +200,33 @@ describe('<SearchResults />', () => {
       isFetching: false,
       isError: false,
     });
+    expect(mockPush).not.toHaveBeenCalled();
 
-    // [Step 2] Change filters (this would trigger the useEffect)
-    const filterButton = screen.getByText('Painting'); // Adjust based on your FilterChips implementation
+    const filterButton = screen.getByText('Painting');
     fireEvent.click(filterButton);
 
-    // [Step 3] Push is called to navigate user back to page 1
-    await waitFor(() => {
-      expect(mockPush).toHaveBeenNthCalledWith(2, '?page=1&q=test+query'); // We assert this is called twice because of how mocking works.
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledWith('?page=1&q=test+query');
+    expect(mockedUseArtworkSearch).toHaveBeenLastCalledWith('test query', 2, [
+      'Painting',
+    ]);
+  });
+
+  it('should apply a filter without navigating when already on page 1', () => {
+    mockSearchParams.set('page', '1');
+    mockSearchParams.set('q', 'test query');
+    setup({
+      data: { data: mockedArt },
+      isLoading: false,
+      isFetching: false,
+      isError: false,
     });
+
+    fireEvent.click(screen.getByText('Painting'));
+
+    expect(mockPush).not.toHaveBeenCalled();
+    expect(mockedUseArtworkSearch).toHaveBeenLastCalledWith('test query', 1, [
+      'Painting',
+    ]);
   });
 });

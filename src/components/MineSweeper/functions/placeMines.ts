@@ -15,7 +15,6 @@ export default function placeMines({
     const x = Math.floor(Math.random() * height);
     const y = Math.floor(Math.random() * width);
 
-    // Here we check if mine is placed on the first click position
     if (
       firstMine &&
       !handledFirstMine &&
@@ -24,9 +23,7 @@ export default function placeMines({
     ) {
       i -= 1;
       handledFirstMine = true;
-    }
-    // Here we check if mine is already placed at this position
-    else if (!minePlacements.some((el) => el[0] === x && el[1] === y)) {
+    } else if (!minePlacements.some((el) => el[0] === x && el[1] === y)) {
       minePlacements.push([x, y]);
     } else i -= 1;
   }

@@ -8,7 +8,7 @@ interface Project {
   description: string;
 }
 
-const PROJECTS: Array<Project> = [
+const PROJECTS: Project[] = [
   {
     id: 11,
     title: 'Dohyō Chat',

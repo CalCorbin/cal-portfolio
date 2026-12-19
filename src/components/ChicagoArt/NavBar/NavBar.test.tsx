@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import NavBar from './NavBar';
 
@@ -26,7 +27,6 @@ describe('<NavBar/>', () => {
   it('should have home link pointing to homepage', () => {
     render(<NavBar />);
 
-    // Assert that the link has the correct href
     const homeLink = screen.getByTestId('home-icon').closest('a');
     expect(homeLink).toHaveAttribute('href', '/');
   });

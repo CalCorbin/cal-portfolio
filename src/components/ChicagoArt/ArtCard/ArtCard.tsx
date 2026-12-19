@@ -1,7 +1,10 @@
+import Image from 'next/image';
 import { memo } from 'react';
-import NoImage from './NoImage/NoImage';
-import { ArtProps } from '../types/ArticApi';
+
 import styles from './ArtCard.module.css';
+import NoImage from './NoImage/NoImage';
+
+import type { ArtProps } from '../types/ArticApi';
 
 const ARTWORK_BASE_URL = 'https://www.artic.edu/artworks';
 const IMAGE_BASE_URL = 'https://www.artic.edu/iiif/2';
@@ -20,10 +23,11 @@ const ArtCard = ({
   return (
     <div className={styles.art} data-testid={`art-listing-${imageId}`}>
       <a href={`${ARTWORK_BASE_URL}/${id}/`}>
-        <img
+        <Image
           src={`${IMAGE_BASE_URL}/${imageId}/full/300,/0/default.jpg`}
-          alt={thumbnail?.alt_text || title}
-          loading="lazy"
+          alt={thumbnail?.alt_text ?? title}
+          width={300}
+          height={300}
         />
         <div className={styles.artOverlay}>
           <div
@@ -37,7 +41,7 @@ const ArtCard = ({
             data-testid={`art-listing-artist-${imageId}`}
           >
             {artworkTypeTitle ? `${artworkTypeTitle} | ` : ''}
-            {artistTitle ? artistTitle : 'Artist Unknown'}
+            {artistTitle ?? 'Artist Unknown'}
           </div>
         </div>
       </a>

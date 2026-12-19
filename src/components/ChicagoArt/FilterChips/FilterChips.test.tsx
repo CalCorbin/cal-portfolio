@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
-import FilterChips from './FilterChips';
 import useArtworkTypes from '../../../hooks/useArtworkTypes';
+import FilterChips from './FilterChips';
 
 jest.mock('../../../hooks/useArtworkTypes');
 
@@ -26,7 +27,6 @@ describe('FilterChips', () => {
 
     expect(screen.getByTestId('filter-chips')).toBeInTheDocument();
 
-    // Assert that there are exactly 3 chips
     const chips = screen.getAllByTestId('chip');
     expect(chips).toHaveLength(3);
     expect(screen.getByText('Print')).toBeInTheDocument();

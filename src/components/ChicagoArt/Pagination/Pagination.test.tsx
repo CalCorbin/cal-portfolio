@@ -1,5 +1,6 @@
-import { useRouter, useSearchParams } from 'next/navigation';
 import { render, screen } from '@testing-library/react';
+import { useRouter, useSearchParams } from 'next/navigation';
+
 import '@testing-library/jest-dom';
 import Pagination from './Pagination';
 
@@ -110,7 +111,6 @@ describe('<Pagination />', () => {
 
       render(<Pagination {...initialProps()} />);
 
-      // Click previous page
       screen.getByLabelText('Previous page').click();
       expect(pushMock).toHaveBeenCalledWith('?page=4');
     });
@@ -123,13 +123,11 @@ describe('<Pagination />', () => {
 
       render(<Pagination {...initialProps()} />);
 
-      // Click next page
       screen.getByLabelText('Next page').click();
       expect(pushMock).toHaveBeenCalledWith('?page=6');
     });
 
     it('should go to first page', () => {
-      // Mock URLSearchParams
       global.URLSearchParams = jest.fn().mockImplementation(() => ({
         toString: () => 'page=1',
         set: jest.fn(),
@@ -143,7 +141,6 @@ describe('<Pagination />', () => {
       };
       render(<Pagination {...props} />);
 
-      // Click on first page
       screen.getByText('1').click();
       expect(pushMock).toHaveBeenCalledWith('?page=1');
     });
@@ -162,7 +159,6 @@ describe('<Pagination />', () => {
       };
       render(<Pagination {...props} />);
 
-      // Click on last page
       screen.getByText('10').click();
       expect(pushMock).toHaveBeenCalledWith('?page=10');
     });
@@ -191,7 +187,6 @@ describe('<Pagination />', () => {
     it('should show correct pagination range for middle page', () => {
       render(<Pagination {...initialProps()} />);
 
-      // Should show: 1 ... 4 5 6 ... 10
       expect(screen.getByText('1')).toBeInTheDocument();
       expect(screen.getByText('4')).toBeInTheDocument();
       expect(screen.getByText('5')).toBeInTheDocument();
@@ -211,7 +206,6 @@ describe('<Pagination />', () => {
 
       render(<Pagination {...props} />);
 
-      // Should show: 1 2 3 ... 10
       expect(screen.getByText('1')).toBeInTheDocument();
       expect(screen.getByText('2')).toBeInTheDocument();
       expect(screen.getByText('3')).toBeInTheDocument();
@@ -229,7 +223,6 @@ describe('<Pagination />', () => {
       };
       render(<Pagination {...props} />);
 
-      // Should show: 1 ... 8 9 10
       expect(screen.getByText('1')).toBeInTheDocument();
       expect(screen.getByText('8')).toBeInTheDocument();
       expect(screen.getByText('9')).toBeInTheDocument();
@@ -238,18 +231,13 @@ describe('<Pagination />', () => {
     });
 
     it('should not navigate when trying to go to a page less than 1', () => {
-      // Set up with page 1 so we can try to go to page 0
       render(<Pagination {...initialProps({ page: 1 })} />);
 
-      // Directly call handlePageChange with an invalid page
-      // You'll need to expose this or find a way to trigger it
-      // One approach: click prev on first page and verify no navigation
       screen.getByLabelText('Previous page').click();
       expect(pushMock).not.toHaveBeenCalled();
     });
 
     it('should not navigate when trying to go beyond the last page', () => {
-      // Set up with the last page
       render(
         <Pagination
           {...initialProps({
@@ -259,7 +247,6 @@ describe('<Pagination />', () => {
         />
       );
 
-      // Try to go beyond
       screen.getByLabelText('Next page').click();
       expect(pushMock).not.toHaveBeenCalled();
     });

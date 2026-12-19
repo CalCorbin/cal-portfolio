@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 
-export type FilterChipsProps = {
+export interface FilterChipsProps {
   selectedFilters: string[];
   setSelectedFilters: React.Dispatch<React.SetStateAction<string[]>>;
-};
+}

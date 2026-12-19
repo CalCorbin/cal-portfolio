@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
-import { IShip, Mission } from './ShipInterface';
+import Image from 'next/image';
+import { useState } from 'react';
+
 import styles from './Ship.module.css';
+import ShipMissions from './ShipMissions';
+
+import type { IShip } from './ShipInterface';
 
 const Ship = ({ ship }: IShip) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,19 +13,15 @@ const Ship = ({ ship }: IShip) => {
     setIsOpen((prev) => !prev);
   };
 
-  if (!ship) return null;
-
   return (
-    <div
-      className={styles['ship-card']}
-      data-testid={`ship-${ship.id}`}
-      key={ship.id}
-    >
+    <div className={styles['ship-card']} data-testid={`ship-${ship.id}`}>
       <h2>{ship.name}</h2>
       {ship.image ? (
-        <img
+        <Image
           src={ship.image}
           alt="spacex ship"
+          width={320}
+          height={320}
           data-testid={`ship-image-${ship.id}`}
         />
       ) : (
@@ -62,29 +62,7 @@ const Ship = ({ ship }: IShip) => {
         Missions
       </button>
       {isOpen ? (
-        <div className={styles.modal} data-testid={`missions-modal-${ship.id}`}>
-          <div className={styles['modal-content']}>
-            <button
-              type="button"
-              onClick={handleMissionOpening}
-              data-testid={`close-button-${ship.id}`}
-            >
-              x
-            </button>
-            <h2>{ship.name} Missions</h2>
-            {ship?.missions?.map((mission: Mission) => (
-              <div key={`flight-${mission.flight}`}>
-                <div>
-                  <strong>Mission Name:</strong> {mission.name}
-                </div>
-                <div>
-                  <strong>Flight Number:</strong> {mission.flight}
-                </div>
-                <hr />
-              </div>
-            ))}
-          </div>
-        </div>
+        <ShipMissions ship={ship} onClose={handleMissionOpening} />
       ) : null}
     </div>
   );

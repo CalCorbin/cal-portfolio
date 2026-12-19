@@ -1,34 +1,31 @@
-import React, { useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+
 import PageButton from './PageButton/PageButton';
 import styles from './Pagination.module.css';
 
-type PaginationProps = {
+interface PaginationProps {
   page: number;
   pagination?: {
     total_pages: number;
     total: number;
   };
-};
+}
+
+const ARTIC_API_MAX_PAGES = 83;
 
 const Pagination = ({ page, pagination }: PaginationProps) => {
-  if (!pagination) return null;
-  if (pagination.total_pages <= 1) return null;
-
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Set a hard limit on pages due to the art API limits
-  const totalPages = pagination.total_pages > 83 ? 83 : pagination.total_pages;
+  if (!pagination || pagination.total_pages <= 1) return null;
 
-  const createPageHandler = useCallback(
-    (targetPage: number) => () => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set('page', targetPage.toString());
-      router.push(`?${params.toString()}`);
-    },
-    [page, totalPages, searchParams, router]
-  );
+  const totalPages = Math.min(pagination.total_pages, ARTIC_API_MAX_PAGES);
+
+  const createPageHandler = (targetPage: number) => () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', targetPage.toString());
+    router.push(`?${params.toString()}`);
+  };
 
   const handlePrevPage = createPageHandler(page - 1);
   const handleNextPage = createPageHandler(page + 1);
@@ -43,41 +40,30 @@ const Pagination = ({ page, pagination }: PaginationProps) => {
           disabled={page === 1}
           ariaLabel="Previous page"
           isArrow
-          key="previous-arrow"
         >
           &larr;
         </PageButton>
 
-        {page > 2 && (
-          <PageButton onClick={handleFirstPage} key="first-page">
-            1
-          </PageButton>
-        )}
+        {page > 2 && <PageButton onClick={handleFirstPage}>1</PageButton>}
 
         {page > 3 && <span className={styles.ellipsis}>...</span>}
 
         {page > 1 && (
-          <PageButton onClick={handlePrevPage} key="previous-page">
-            {page - 1}
-          </PageButton>
+          <PageButton onClick={handlePrevPage}>{page - 1}</PageButton>
         )}
 
-        <PageButton isActive ariaCurrent="page" key="current-page">
+        <PageButton isActive ariaCurrent="page">
           {page}
         </PageButton>
 
         {page < totalPages && (
-          <PageButton onClick={handleNextPage} key="next-page">
-            {page + 1}
-          </PageButton>
+          <PageButton onClick={handleNextPage}>{page + 1}</PageButton>
         )}
 
         {page < totalPages - 2 && <span className={styles.ellipsis}>...</span>}
 
         {page < totalPages - 1 && (
-          <PageButton onClick={handleLastPage} key="last-page">
-            {totalPages}
-          </PageButton>
+          <PageButton onClick={handleLastPage}>{totalPages}</PageButton>
         )}
 
         <PageButton
@@ -85,7 +71,6 @@ const Pagination = ({ page, pagination }: PaginationProps) => {
           disabled={page === totalPages}
           ariaLabel="Next page"
           isArrow
-          key="next-arrow"
         >
           &rarr;
         </PageButton>

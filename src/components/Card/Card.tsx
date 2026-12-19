@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import Image from 'next/image';
+import { useState } from 'react';
+
 import styles from './Card.module.css';
 
 export interface CardProps {
@@ -18,16 +20,18 @@ const Card = ({ data }: CardProps) => {
     <a
       className={styles.simpleCard}
       href={data.link}
-      target={'_self'}
+      target="_self"
       rel="noreferrer"
+      onMouseEnter={() => {
+        setHidden(!hidden);
+      }}
     >
-      <div
-        className={styles.imageWrapper}
-        onMouseEnter={() => setHidden(!hidden)}
-      >
-        <img
+      <div className={styles.imageWrapper}>
+        <Image
           alt={data.title}
           src={data.img}
+          width={288}
+          height={240}
           data-testid={`card-image-${data.id}`}
         />
         <span
