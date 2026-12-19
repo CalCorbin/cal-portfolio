@@ -38,3 +38,6 @@ cypress/screenshots
 # verify-cal-portfolio run artifacts
 .claude/skills/verify-cal-portfolio/evidence/
 .claude/skills/verify-cal-portfolio/.run/
+
+# typescript incremental cache
+tsconfig.tsbuildinfo

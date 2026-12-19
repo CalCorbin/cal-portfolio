@@ -37,7 +37,7 @@ Checks `/` returns 200 with `cal corbin`, the port owner's cwd is this repo (loc
 <skill-dir>/scripts/drive.sh <journey> [baseUrl]
 ```
 
-Journeys (`journeys/<name>.js`): `landing`, `contact`, `chicago-art`, `cat-chat`, `tictactoe`, `minesweeper`, `hexclock`. `drive.sh` prepends `journeys/_lib.js`, substitutes `__BASE__`/`__OUT__`/`__JOURNEY__`, wraps the journey in try/catch, and always writes evidence. Output is one `ok`/`FAIL` line per check, then `PASS <journey>` or `FAIL <journey>: <reasons>`. Exit code is 0 only on PASS.
+Journeys (`journeys/<name>.js`): `landing`, `landing-mobile` (phone widths with touch), `contact`, `chicago-art`, `cat-chat`, `tictactoe`, `minesweeper`, `hexclock`. `drive.sh` prepends `journeys/_lib.js`, substitutes `__BASE__`/`__OUT__`/`__JOURNEY__`, wraps the journey in try/catch, and always writes evidence. Output is one `ok`/`FAIL` line per check, then `PASS <journey>` or `FAIL <journey>: <reasons>`. Exit code is 0 only on PASS.
 
 All journeys run in ego-browser task space `verify-cal-portfolio`, page `p1`. They start from `/` and click the project card, as a visitor does. Read the feature file in `features/` before driving or changing a journey; `features/README.md` is the index.
 
@@ -76,4 +76,4 @@ Finishes ego-browser task space `verify-cal-portfolio` (leaves it alone if the u
 | `scripts/cleanup.sh` | Finish task space, stop servers we started |
 | `journeys/_lib.js` | Prelude: task space, `check`, `ready`, `until`, `shot`, `openFromLanding`, `finish` |
 
-Run every journey: `for j in landing contact chicago-art cat-chat tictactoe minesweeper hexclock; do <skill-dir>/scripts/drive.sh $j [baseUrl]; done`
+Run every journey: `for j in landing landing-mobile contact chicago-art cat-chat tictactoe minesweeper hexclock; do <skill-dir>/scripts/drive.sh $j [baseUrl]; done`

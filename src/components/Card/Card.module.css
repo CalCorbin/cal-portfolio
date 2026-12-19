@@ -6,38 +6,46 @@
   border-bottom: solid black .8rem;
   border-top: solid black .2rem;
   border-left: solid black .2rem;
-  margin: 2rem;
-  padding: .5rem;
-  width: 20rem;
-  height: 22rem;
+  box-sizing: border-box;
+  padding: .5rem .5rem 1.25rem;
+  width: 100%;
+  min-height: 22rem;
   text-decoration: none;
   color: black;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.simpleCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+@media (hover: hover) {
+  .simpleCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.simpleCard:active {
+  transform: translate(2px, 2px);
 }
 
 .imageWrapper {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  padding: .75rem;
+  box-sizing: border-box;
 }
 
 .imageWrapper img {
-  height: 15rem;
-  width: 18rem;
-  margin: .75rem;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
   object-fit: cover;
 }
 
 .overlay {
 /*dimensions*/
   position: absolute;
-  inset: 0;
-  height: 15rem;
-  width: 18rem;
-  margin: .75rem;
+  inset: .75rem;
 
 /*text*/
   background-color: #1a2a3a;
@@ -52,9 +60,36 @@
   transform: translateX(100%);
 }
 
-.imageWrapper:hover .overlay {
-  opacity: 80%;
-  visibility: visible;
-  transform: translateX(0);
-  transition: ease 100ms;
+@media (hover: hover) {
+  .imageWrapper:hover .overlay {
+    opacity: 80%;
+    visibility: visible;
+    transform: translateX(0);
+    transition: ease 100ms;
+  }
+}
+
+@media (hover: none) {
+  .imageWrapper {
+    display: contents;
+  }
+
+  .imageWrapper img {
+    box-sizing: border-box;
+    padding: .75rem;
+  }
+
+  .overlay {
+    order: 1;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: none;
+    color: #333;
+    font-size: .875rem;
+    line-height: 1.5;
+    letter-spacing: .05rem;
+    padding: .5rem 1rem 0;
+  }
 }

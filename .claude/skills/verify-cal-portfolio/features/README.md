@@ -30,7 +30,7 @@ Each feature file has an H1, one paragraph of user-visible behavior, then four H
 
 | Feature | Route | Journey | File |
 | --- | --- | --- | --- |
-| Landing page | `/` | `landing` | [landing.md](landing.md) |
+| Landing page | `/` | `landing`, `landing-mobile` | [landing.md](landing.md) |
 | Contact form | `/` (sticky button) | `contact` | [contact.md](contact.md) |
 | Chicago Art Institute Explorer | `/chicago-art`, `/chicago-art/search?q=` | `chicago-art` | [chicago-art.md](chicago-art.md) |
 | Cat Chat | `/catchat` | `cat-chat` | [cat-chat.md](cat-chat.md) |
