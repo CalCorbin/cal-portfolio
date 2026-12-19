@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   cleanup,
   render,
@@ -6,17 +5,29 @@ import {
   fireEvent,
   waitFor,
 } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import CatChat from './CatChat';
 
+import type { ReactNode } from 'react';
+
+jest.mock('next/head', () => ({
+  __esModule: true,
+  default: ({ children }: { children: ReactNode }) => children,
+}));
+
 describe('<CatChat/>', () => {
-  beforeEach(async () => {
+  beforeEach(() => {
     window.HTMLElement.prototype.scrollIntoView = jest.fn();
 
     render(<CatChat />);
   });
 
   afterEach(cleanup);
+
+  it('should title the page after the Cat Chat project', () => {
+    expect(document.title).toBe('Cat Chat');
+  });
 
   it('should render disabled send button', () => {
     expect(screen.getByTestId('send-button')).toBeDisabled();
@@ -67,7 +78,9 @@ describe('<CatChat/>', () => {
     fireEvent.click(sendButton);
 
     await waitFor(
-      () => expect(screen.getByTestId('Cat-1')).toBeInTheDocument(),
+      () => {
+        expect(screen.getByTestId('Cat-1')).toBeInTheDocument();
+      },
       {
         timeout: 5000,
       }
@@ -93,7 +106,9 @@ describe('<CatChat/>', () => {
     fireEvent.click(sendButton);
 
     await waitFor(
-      () => expect(screen.getByTestId('Cat-1')).toBeInTheDocument(),
+      () => {
+        expect(screen.getByTestId('Cat-1')).toBeInTheDocument();
+      },
       {
         timeout: 5000,
       }

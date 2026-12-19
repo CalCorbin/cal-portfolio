@@ -1,19 +1,18 @@
 import styles from './CardSkeleton.module.css';
 
+const SKELETON_KEYS = Array.from(
+  { length: 12 },
+  (_, position) => `card-skeleton-${position}`
+);
+
 const LoadingSkeleton = () => {
-  return Array(12)
-    .fill(0)
-    .map((_, index) => (
-      <div
-        key={index}
-        className={styles.skeletonCard}
-        data-testid="card-skeleton"
-      >
-        <div className={styles.skeletonImage}></div>
-        <div className={styles.skeletonTitle}></div>
-        <div className={styles.skeletonArtist}></div>
-      </div>
-    ));
+  return SKELETON_KEYS.map((key) => (
+    <div key={key} className={styles.skeletonCard} data-testid="card-skeleton">
+      <div className={styles.skeletonImage} />
+      <div className={styles.skeletonTitle} />
+      <div className={styles.skeletonArtist} />
+    </div>
+  ));
 };
 
 export default LoadingSkeleton;

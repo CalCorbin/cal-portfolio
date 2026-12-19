@@ -17,7 +17,6 @@ describe('placeMines', () => {
       mines: 10,
     });
 
-    // Here we use set to check if there are any duplicates
     const uniqueMinePlacements = new Set(minePlacements.map((el) => el.join()));
     expect(uniqueMinePlacements.size).toBe(10);
   });

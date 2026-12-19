@@ -1,14 +1,14 @@
-import { ArtProps } from './ArticApi';
+import type { ArtProps } from './ArticApi';
 
-export type QueryResults = {
+export interface QueryResults {
   isLoading: boolean;
   isFetching: boolean;
   isError: boolean;
   data: {
-    data?: Array<ArtProps>;
+    data?: ArtProps[];
     pagination?: {
       total_pages: number;
       total: number;
     };
   };
-};
+}

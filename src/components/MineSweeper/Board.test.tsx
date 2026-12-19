@@ -1,4 +1,5 @@
 import { render, waitFor, fireEvent } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import Board from './Board';
 
@@ -45,18 +46,15 @@ describe('Board', () => {
     expect(revealedCells).toHaveLength(0);
 
     await waitFor(() => {
-      // Ensure we revealed some cells
       fireEvent.click(cell);
       revealedCells = getAllByTestId('board-cell').filter((c) =>
         c.className.includes('revealed')
       );
       expect(revealedCells).toBeDefined();
 
-      // Click the reset button
       const resetButton = getByText('Reset Game');
       fireEvent.click(resetButton);
 
-      // Verify that all cells are hidden again
       revealedCells = getAllByTestId('board-cell').filter((c) =>
         c.className.includes('revealed')
       );
@@ -71,7 +69,6 @@ describe('Board', () => {
     let cells = getAllByTestId('board-cell');
     let mineCell = cells.find((cell) => cell.className.includes('is-mine'));
 
-    // Perform first click in the game, which is never going to be a mine.
     await waitFor(() => {
       if (!mineCell) throw new Error('No mine cell found');
       fireEvent.click(mineCell);
@@ -101,7 +98,7 @@ describe('Board', () => {
     });
   });
 
-  it('should show the correct number of mines', async () => {
+  it('should show the correct number of mines', () => {
     const { getAllByTestId } = render(
       <Board height={8} width={8} mines={10} />
     );
@@ -112,7 +109,7 @@ describe('Board', () => {
     expect(mineCells).toHaveLength(10);
   });
 
-  it('should handle different board sizes', async () => {
+  it('should handle different board sizes', () => {
     const { getAllByTestId } = render(
       <Board height={16} width={16} mines={40} />
     );
@@ -123,7 +120,7 @@ describe('Board', () => {
     expect(mineCells).toHaveLength(40);
   });
 
-  it('should handle different sized height and width', async () => {
+  it('should handle different sized height and width', () => {
     const { getAllByTestId } = render(
       <Board height={16} width={8} mines={40} />
     );

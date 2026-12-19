@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import BoardRow from './BoardRow';
 
@@ -26,7 +27,7 @@ describe('BoardRow', () => {
     expect(screen.getByTestId('cell-0-2')).not.toHaveClass('border-right');
   });
 
-  it('should render the bottom row with right classes', async () => {
+  it('should render the bottom row with right classes', () => {
     render(
       <BoardRow row={2} rowIndex={0} onCellClick={jest.fn()} board={board} />
     );
@@ -35,7 +36,7 @@ describe('BoardRow', () => {
     expect(screen.getByTestId('cell-2-0')).not.toHaveClass('border-bottom');
   });
 
-  it('should trigger click event', async () => {
+  it('should trigger click event', () => {
     const onCellClick = jest.fn();
     render(
       <BoardRow row={2} rowIndex={0} onCellClick={onCellClick} board={board} />
@@ -45,7 +46,7 @@ describe('BoardRow', () => {
     expect(onCellClick).toHaveBeenCalled();
   });
 
-  it('should trigger keydown event', async () => {
+  it('should trigger keydown event', () => {
     const onCellClick = jest.fn();
     render(
       <BoardRow row={2} rowIndex={0} onCellClick={onCellClick} board={board} />
@@ -56,7 +57,7 @@ describe('BoardRow', () => {
     expect(onCellClick).toHaveBeenCalled();
   });
 
-  it('should update the background color if the cell is a winning cell', async () => {
+  it('should update the background color if the cell is a winning cell', () => {
     render(
       <BoardRow
         row={2}

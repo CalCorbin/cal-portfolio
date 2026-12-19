@@ -1,5 +1,6 @@
-import { NoImageProps } from '../../types/NoImageProps';
 import styles from '../ArtCard.module.css';
+
+import type { NoImageProps } from '../../types/NoImageProps';
 
 const NoImage = ({ id, title, artistTitle }: NoImageProps) => {
   return (
@@ -17,7 +18,7 @@ const NoImage = ({ id, title, artistTitle }: NoImageProps) => {
             className={styles.artist}
             data-testid="art-listing-artist-no-image"
           >
-            {artistTitle ? artistTitle : 'Artist Unknown'}
+            {artistTitle ?? 'Artist Unknown'}
           </div>
         </div>
       </a>

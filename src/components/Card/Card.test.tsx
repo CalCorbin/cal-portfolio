@@ -1,8 +1,11 @@
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
-import Card, { CardProps } from './Card';
+import React from 'react';
+
+import '@testing-library/jest-dom';
+import Card from './Card';
+
+import type { CardProps } from './Card';
 
 describe('Card', () => {
   const initialProps: CardProps = {
@@ -29,7 +32,7 @@ describe('Card', () => {
     expect(screen.getByTestId('card-image-1')).toBeInTheDocument();
   });
 
-  it('should render link', async () => {
+  it('should render link', () => {
     prepareComponent();
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
@@ -37,7 +40,7 @@ describe('Card', () => {
     );
   });
 
-  it('should not render description if user is not hovering over card', async () => {
+  it('should not render description if user is not hovering over card', () => {
     prepareComponent();
     expect(screen.getByTestId('card-overlay')).toHaveAttribute(
       'aria-hidden',

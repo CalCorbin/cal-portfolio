@@ -1,59 +1,68 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+import ContactForm from './ContactForm';
 import styles from './ContactModal.module.css';
 
+import type React from 'react';
+
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
+
+const sendContactForm = async (data: FormData): Promise<FormState> => {
+  try {
+    const res = await fetch('https://formspree.io/f/mwvjeyne', {
+      method: 'POST',
+      body: data,
+      headers: { Accept: 'application/json' },
+    });
+    return res.ok ? 'success' : 'error';
+  } catch {
+    return 'error';
+  }
+};
 
 const ContactModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>('idle');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormState('submitting');
-
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    try {
-      const res = await fetch('https://formspree.io/f/mwvjeyne', {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
-      });
-
-      if (res.ok) {
-        setFormState('success');
-        form.reset();
-      } else {
-        setFormState('error');
-      }
-    } catch {
-      setFormState('error');
-    }
+    void sendContactForm(new FormData(e.currentTarget)).then(setFormState);
   };
 
   return (
     <>
       <button
         className={styles.stickyButton}
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true);
+        }}
         aria-label="Open contact form"
       >
         🤝 work with me
       </button>
 
-      {isOpen && (
+      {isOpen ? (
         <div
           className={styles.overlay}
-          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="contact-modal-title"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsOpen(false);
+            }
+          }}
         >
-          <div className={styles.modal}>
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-modal-title"
+          >
             <button
               className={styles.closeButton}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+              }}
               aria-label="Close contact form"
             >
               ×
@@ -65,51 +74,15 @@ const ContactModal = () => {
                 message sent — i&apos;ll be in touch soon.
               </p>
             ) : (
-              <form onSubmit={handleSubmit} className={styles.form}>
-                <label htmlFor="contact-name">name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  name="name"
-                  required
-                  autoComplete="name"
-                />
-
-                <label htmlFor="contact-email">email</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                />
-
-                <label htmlFor="contact-message">message</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                />
-
-                {formState === 'error' && (
-                  <p className={styles.errorMessage}>
-                    something went wrong — try emailing me directly.
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  className={styles.submitButton}
-                  disabled={formState === 'submitting'}
-                >
-                  {formState === 'submitting' ? 'sending...' : 'send'}
-                </button>
-              </form>
+              <ContactForm
+                isSubmitting={formState === 'submitting'}
+                hasError={formState === 'error'}
+                onSubmit={handleSubmit}
+              />
             )}
           </div>
         </div>
-      )}
+      ) : null}
     </>
   );
 };

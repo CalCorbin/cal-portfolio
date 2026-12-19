@@ -1,7 +1,8 @@
+import useArtworkTypes from '../../../hooks/useArtworkTypes';
 import Chip from './Chip/Chip';
 import styles from './FilterChips.module.css';
-import { FilterChipsProps } from '../types/FilterChipsProps';
-import useArtworkTypes from '../../../hooks/useArtworkTypes';
+
+import type { FilterChipsProps } from '../types/FilterChipsProps';
 
 const FilterChips = ({
   selectedFilters,

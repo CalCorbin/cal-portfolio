@@ -1,4 +1,4 @@
-import { Board } from '../types';
+import type { Board } from '../types';
 
 export default function getCpuTurn(board: Board) {
   const emptyIndexes: { arrayIndex: number; index: number }[] = [];

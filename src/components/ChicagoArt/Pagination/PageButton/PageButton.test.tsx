@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import PageButton from './PageButton';
 
@@ -69,7 +70,7 @@ describe('<PageButton />', () => {
   });
 
   it('should set aria-current attribute correctly with boolean value', () => {
-    render(<PageButton ariaCurrent={true}>Current</PageButton>);
+    render(<PageButton ariaCurrent>Current</PageButton>);
     expect(screen.getByText('Current')).toHaveAttribute('aria-current', 'true');
   });
 

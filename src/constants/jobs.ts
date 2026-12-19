@@ -1,5 +1,3 @@
-/* istanbul ignore file */
-
 interface Job {
   id: number;
   title: string;
@@ -8,7 +6,7 @@ interface Job {
   highlights: string[];
 }
 
-const JOBS: Array<Job> = [
+const JOBS: Job[] = [
   {
     id: 7,
     title: 'Software Engineer',

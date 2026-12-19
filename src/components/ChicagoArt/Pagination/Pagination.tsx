@@ -1,34 +1,29 @@
-import React, { useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+
 import PageButton from './PageButton/PageButton';
 import styles from './Pagination.module.css';
 
-type PaginationProps = {
+interface PaginationProps {
   page: number;
   pagination?: {
     total_pages: number;
     total: number;
   };
-};
+}
 
 const Pagination = ({ page, pagination }: PaginationProps) => {
-  if (!pagination) return null;
-  if (pagination.total_pages <= 1) return null;
-
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Set a hard limit on pages due to the art API limits
-  const totalPages = pagination.total_pages > 83 ? 83 : pagination.total_pages;
+  if (!pagination || pagination.total_pages <= 1) return null;
 
-  const createPageHandler = useCallback(
-    (targetPage: number) => () => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set('page', targetPage.toString());
-      router.push(`?${params.toString()}`);
-    },
-    [page, totalPages, searchParams, router]
-  );
+  const totalPages = Math.min(pagination.total_pages, 83);
+
+  const createPageHandler = (targetPage: number) => () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', targetPage.toString());
+    router.push(`?${params.toString()}`);
+  };
 
   const handlePrevPage = createPageHandler(page - 1);
   const handleNextPage = createPageHandler(page + 1);

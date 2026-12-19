@@ -1,0 +1,72 @@
+{
+  "preference": null,
+  "data": [
+    {
+      "_score": 136.79367,
+      "id": 122232
+    },
+    {
+      "_score": 99.20633,
+      "id": 2344
+    },
+    {
+      "_score": 99.1752,
+      "id": 20392
+    },
+    {
+      "_score": 98.025276,
+      "id": 154136
+    },
+    {
+      "_score": 95.81213,
+      "id": 86421
+    },
+    {
+      "_score": 95.794685,
+      "id": 8585
+    },
+    {
+      "_score": 95.6341,
+      "id": 74065
+    },
+    {
+      "_score": 95.36229,
+      "id": 182567
+    },
+    {
+      "_score": 94.26268,
+      "id": 12380
+    },
+    {
+      "_score": 93.58326,
+      "id": 23468
+    },
+    {
+      "_score": 89.675476,
+      "id": 186425
+    },
+    {
+      "_score": 87.4162,
+      "id": 9512
+    }
+  ],
+  "pagination": {
+    "total": 38,
+    "limit": 12,
+    "offset": 0,
+    "total_pages": 3,
+    "current_page": 1
+  },
+  "info": {
+    "license_text": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu.",
+    "license_links": [
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "https://www.artic.edu/terms"
+    ],
+    "version": "1.13"
+  },
+  "config": {
+    "iiif_url": "https://www.artic.edu/iiif/2",
+    "website_url": "http://www.artic.edu"
+  }
+}

@@ -25,19 +25,16 @@ const MetaDataTags = ({
       <meta property="og:url" content={url} />
       <meta property="og:type" content="website" />
       <meta httpEquiv="content-language" content="en" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: title,
-            description: description,
-            image: image,
-            url: url,
-          }),
-        }}
-      />
+      <script type="application/ld+json">
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: title,
+          description,
+          image,
+          url,
+        })}
+      </script>
       <link rel="icon" href="/favicon.ico" />
       <meta name="robots" content="index, follow" />
     </Head>

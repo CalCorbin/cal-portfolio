@@ -7,7 +7,7 @@ export interface IShip {
     home_port: string;
     weight_lbs?: undefined | number;
     url: string;
-    missions: Array<Mission>;
+    missions: Mission[] | null;
   };
 }
 

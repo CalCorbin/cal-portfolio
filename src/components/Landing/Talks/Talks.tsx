@@ -1,31 +1,32 @@
-import React, { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faChevronLeft,
   faChevronRight,
   faVideo,
 } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useState } from 'react';
+
 import styles from './Talks.module.css';
 
-const Talks = () => {
-  const TALKS = [
-    {
-      id: 'video1',
-      videoId: 'Az6Glc63tp0',
-      title: 'Test Driven Development with Cypress',
-    },
-    {
-      id: 'video2',
-      videoId: 'jg6-5EwdeZ0',
-      title: 'Shipping Good Software Fast',
-    },
-    {
-      id: 'video3',
-      videoId: 'wUD4sHZtIWE',
-      title: 'Solve Problems, Not Syntax',
-    },
-  ];
+const TALKS = [
+  {
+    id: 'video1',
+    videoId: 'Az6Glc63tp0',
+    title: 'Test Driven Development with Cypress',
+  },
+  {
+    id: 'video2',
+    videoId: 'jg6-5EwdeZ0',
+    title: 'Shipping Good Software Fast',
+  },
+  {
+    id: 'video3',
+    videoId: 'wUD4sHZtIWE',
+    title: 'Solve Problems, Not Syntax',
+  },
+];
 
+const Talks = () => {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
   const handlePrevVideo = () => {
@@ -67,18 +68,20 @@ const Talks = () => {
               title={currentVideo.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
-            ></iframe>
+            />
           </div>
           <h3 className={styles.videoTitle}>{currentVideo.title}</h3>
           <div className={styles.videoPagination}>
-            {TALKS.map((_, index) => (
-              <span
-                key={index}
+            {TALKS.map((talk, index) => (
+              <button
+                key={talk.id}
+                type="button"
                 className={`${styles.paginationDot} ${index === currentVideoIndex ? styles.activeDot : ''}`}
-                onClick={() => setCurrentVideoIndex(index)}
-                role="button"
+                onClick={() => {
+                  setCurrentVideoIndex(index);
+                }}
                 aria-label={`Go to video ${index + 1}`}
-              ></span>
+              />
             ))}
           </div>
         </div>

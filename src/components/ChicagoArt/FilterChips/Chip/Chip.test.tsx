@@ -1,9 +1,17 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import Chip from './Chip';
 
+import type { Dispatch, SetStateAction } from 'react';
+
+const applyUpdate = (update: SetStateAction<string[]>, previous: string[]) =>
+  typeof update === 'function' ? update(previous) : update;
+
 describe('<Chip/>', () => {
-  const mockSetSelectedFilters = jest.fn();
+  const mockSetSelectedFilters: jest.MockedFunction<
+    Dispatch<SetStateAction<string[]>>
+  > = jest.fn();
   it('renders chip as inactive when not included in selected filters', () => {
     render(
       <Chip
@@ -32,7 +40,6 @@ describe('<Chip/>', () => {
   });
 
   it('should call setSelectedFilters to add its label when clicked', () => {
-    // Setup
     render(
       <Chip
         label="Polish Sausage"
@@ -41,21 +48,13 @@ describe('<Chip/>', () => {
       />
     );
 
-    // Action
     const chip = screen.getByTestId('chip');
     fireEvent.click(chip);
 
-    // Assertion - verify the callback was called with a function
     expect(mockSetSelectedFilters).toHaveBeenCalled();
 
-    // Extract and test the callback function's behavior
-    const updateFunction = mockSetSelectedFilters.mock.calls[0][0];
+    const newState = applyUpdate(mockSetSelectedFilters.mock.calls[0][0], []);
 
-    // Test with a simulated previous state
-    const previousState: string[] = [];
-    const newState = updateFunction(previousState);
-
-    // Verify it adds the chip's label to the state
     expect(newState).toEqual(['Polish Sausage']);
   });
 
@@ -73,11 +72,9 @@ describe('<Chip/>', () => {
 
     expect(mockSetSelectedFilters).toHaveBeenCalled();
 
-    const updateFunction = mockSetSelectedFilters.mock.calls[0][0];
-
-    // Test with a simulated previous state
-    const previousState = ['Polish Sausage'];
-    const newState = updateFunction(previousState);
+    const newState = applyUpdate(mockSetSelectedFilters.mock.calls[0][0], [
+      'Polish Sausage',
+    ]);
 
     expect(newState).toEqual([]);
   });

@@ -1,7 +1,8 @@
-import React from 'react';
 import styles from './PageButton.module.css';
 
-type PageButtonProps = {
+import type React from 'react';
+
+interface PageButtonProps {
   onClick?: () => void;
   disabled?: boolean;
   isActive?: boolean;
@@ -9,7 +10,7 @@ type PageButtonProps = {
   ariaCurrent?: 'page' | boolean;
   children: React.ReactNode;
   isArrow?: boolean;
-};
+}
 
 const PageButton = ({
   onClick,

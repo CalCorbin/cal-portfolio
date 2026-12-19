@@ -1,3 +1,3 @@
-export type SearchBarProps = {
+export interface SearchBarProps {
   searchPath?: string;
-};
+}

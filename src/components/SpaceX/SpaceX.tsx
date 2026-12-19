@@ -1,10 +1,12 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import Ship from '../../components/Ship/Ship';
+
 import Header from '../../components/Header/Header';
 import Loading from '../../components/Loading/Loading';
-import { IShip } from '../../components/Ship/ShipInterface';
+import Ship from '../../components/Ship/Ship';
 import styles from './SpaceX.module.css';
+
+import type { IShip } from '../../components/Ship/ShipInterface';
 
 export const GET_SHIPS = gql`
   query {
@@ -24,9 +26,9 @@ export const GET_SHIPS = gql`
   }
 `;
 
-type ShipsData = {
+interface ShipsData {
   ships: IShip['ship'][];
-};
+}
 
 const SpaceX = () => {
   const { loading, error, data } = useQuery<ShipsData>(GET_SHIPS);

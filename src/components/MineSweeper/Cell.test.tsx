@@ -1,4 +1,5 @@
 import { render, waitFor, fireEvent } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import Cell from './Cell';
 
@@ -146,7 +147,7 @@ describe('Cell', () => {
         isFirstClick={false}
         onClick={jest.fn()}
         revealEmptyCells={jest.fn()}
-        shouldReveal={true}
+        shouldReveal
       />
     );
     const cell = getByTestId('board-cell');
@@ -158,7 +159,7 @@ describe('Cell', () => {
     });
   });
 
-  it('should reveal all cells if the game is over', async () => {
+  it('should reveal all cells if the game is over', () => {
     const { getByTestId } = render(
       <Cell
         cellId="0-0"

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import styles from './ToastNotification.module.css';
 
 interface ToastNotificationProps {
@@ -6,24 +5,14 @@ interface ToastNotificationProps {
   deleteTime: number;
 }
 
-const ToastNotification = ({ message, deleteTime }: ToastNotificationProps) => {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setVisible(false);
-    }, deleteTime);
-  }, [deleteTime]);
-
-  return (
-    <div
-      className={`${styles['toast-container']} ${
-        visible ? styles.visible : ''
-      }`}
-    >
-      {message}
-    </div>
-  );
-};
+const ToastNotification = ({ message, deleteTime }: ToastNotificationProps) => (
+  <div
+    className={styles['toast-container']}
+    role="status"
+    style={{ animationDelay: `${deleteTime}ms` }}
+  >
+    {message}
+  </div>
+);
 
 export default ToastNotification;

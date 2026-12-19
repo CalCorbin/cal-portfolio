@@ -1,6 +1,6 @@
 import styles from './BoardRow.module.css';
 
-type BoardRowProps = {
+interface BoardRowProps {
   row: number;
   rowIndex: number;
   onCellClick: (
@@ -10,7 +10,7 @@ type BoardRowProps = {
   ) => void;
   board: string[][];
   winningCells?: number[][];
-};
+}
 
 const BoardRow = ({
   row,
@@ -29,7 +29,7 @@ const BoardRow = ({
     borderClasses += `${rowIndex !== 2 && styles['border-right']}`;
   }
 
-  const isWinningCell = winningCells?.some(
+  const isWinningCell = winningCells.some(
     (cell) => cell[0] === row && cell[1] === rowIndex
   )
     ? 'winning-cell'
@@ -37,8 +37,12 @@ const BoardRow = ({
 
   return (
     <span
-      onClick={(e) => onCellClick(e, row, rowIndex)}
-      onKeyDown={(e) => onCellClick(e, row, rowIndex)}
+      onClick={(e) => {
+        onCellClick(e, row, rowIndex);
+      }}
+      onKeyDown={(e) => {
+        onCellClick(e, row, rowIndex);
+      }}
       className={`${styles.cell} ${borderClasses} ${styles[isWinningCell]}`}
       data-testid={`cell-${row}-${rowIndex}`}
       role="button"

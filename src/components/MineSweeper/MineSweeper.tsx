@@ -1,5 +1,5 @@
-import Board from './Board';
 import Header from '../Header/Header';
+import Board from './Board';
 import styles from './MineSweeper.module.css';
 
 const MineSweeper = () => (

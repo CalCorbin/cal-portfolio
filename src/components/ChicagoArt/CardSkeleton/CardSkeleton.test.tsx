@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+
 import CardSkeleton from './CardSkeleton';
 
 describe('<CardSkeleton />', () => {

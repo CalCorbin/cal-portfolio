@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import ArtCard from './ArtCard';
-import { ArtProps } from '../types/ArticApi';
+
+import type { ArtProps } from '../types/ArticApi';
 
 describe('<ArtCard/>', () => {
   const mockedArt: ArtProps = {
@@ -26,7 +28,6 @@ describe('<ArtCard/>', () => {
   it('should render link, alt text, title, artwork type, and artist name', async () => {
     setup();
 
-    // Assert link and alt text
     expect(screen.getByRole('link')).toHaveAttribute(
       'href',
       'https://www.artic.edu/artworks/21/'
@@ -35,7 +36,6 @@ describe('<ArtCard/>', () => {
       screen.getByAltText(/The ladder inside Full Circle/)
     ).toBeInTheDocument();
 
-    // Assert title, artwork type, and artist name
     fireEvent.mouseOver(screen.getByTestId('art-listing-1234'));
     await waitFor(() => {
       screen.getByTestId('art-listing-title-1234');
@@ -44,8 +44,15 @@ describe('<ArtCard/>', () => {
     expect(screen.getByText('Painting | William France')).toBeInTheDocument();
   });
 
-  it('should render alt text', async () => {
+  it('should render the artwork image as-is from the IIIF server', () => {
     setup();
+
+    expect(
+      screen.getByAltText('The ladder inside Full Circle')
+    ).toHaveAttribute(
+      'src',
+      'https://www.artic.edu/iiif/2/1234/full/300,/0/default.jpg'
+    );
   });
 
   it('should not render artwork type if no artwork type is provided', async () => {
@@ -58,7 +65,7 @@ describe('<ArtCard/>', () => {
     expect(screen.queryByText('Painting')).not.toBeInTheDocument();
   });
 
-  it('should fallback to art title for fallback text if alt_text is not available', async () => {
+  it('should fallback to art title for fallback text if alt_text is not available', () => {
     setup({
       ...mockedArt,
       thumbnail: { lqip: 'blingblong', width: 400, height: 400 },
@@ -90,7 +97,6 @@ describe('<ArtCard/>', () => {
     expect(screen.getByText(/Library Ladder/)).toBeInTheDocument();
     expect(screen.getByText(/William France/)).toBeInTheDocument();
 
-    // Assert link exists
     const linkElement = screen.getByRole('link');
     expect(linkElement).toHaveAttribute(
       'href',
@@ -112,11 +118,9 @@ describe('<ArtCard/>', () => {
       screen.getByTestId('art-listing-no-image');
     });
 
-    // Assert artwork and unknown artist
     expect(screen.getByText(/Artist Unknown/)).toBeInTheDocument();
     expect(screen.getByText(/Library Ladder/)).toBeInTheDocument();
 
-    // Assert link exists
     const linkElement = screen.getByRole('link');
     expect(linkElement).toHaveAttribute(
       'href',

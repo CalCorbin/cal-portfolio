@@ -1,6 +1,6 @@
-import SearchBar from './SearchBar/SearchBar';
 import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './ArtSearchLanding.module.css';
+import SearchBar from './SearchBar/SearchBar';
 
 const ArtSearchLanding = () => {
   return (

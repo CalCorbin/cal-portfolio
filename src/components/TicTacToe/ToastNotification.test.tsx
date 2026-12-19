@@ -1,30 +1,21 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+
 import '@testing-library/jest-dom';
 import ToastNotification from './ToastNotification';
 
+const setup = (deleteTime: number) =>
+  render(<ToastNotification message="Hello world" deleteTime={deleteTime} />);
+
 describe('ToastNotification', () => {
-  it('renders a message', () => {
-    render(<ToastNotification message="Hello world" deleteTime={2000} />);
-    expect(screen.getByText('Hello world')).toBeInTheDocument();
+  it('announces the message', () => {
+    setup(2000);
+    expect(screen.getByRole('status')).toHaveTextContent('Hello world');
   });
 
-  it('should disappear after 1 second', async () => {
-    render(
-      <div>
-        <ToastNotification message="Hello world" deleteTime={1000} />
-      </div>
-    );
-
-    let toast = screen.getByText('Hello world');
-    expect(toast).toBeInTheDocument();
-    expect(toast).toHaveClass('visible');
-
-    await waitFor(
-      () => {
-        toast = screen.getByText('Hello world');
-        expect(toast).not.toHaveClass('visible');
-      },
-      { timeout: 2000 }
-    );
+  it('starts hiding after deleteTime', () => {
+    setup(1000);
+    expect(screen.getByRole('status')).toHaveStyle({
+      animationDelay: '1000ms',
+    });
   });
 });

@@ -1,10 +1,15 @@
-import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub, faLinkedin, faDiscord } from '@fortawesome/free-brands-svg-icons';
+import {
+  faGithub,
+  faLinkedin,
+  faDiscord,
+} from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import React from 'react';
+
 import Card from '../../components/Card/Card';
-import Talks from '../../components/Landing/Talks/Talks';
 import ContactModal from '../../components/ContactModal/ContactModal';
+import Talks from '../../components/Landing/Talks/Talks';
 import PROJECTS from '../../constants/projects';
 import styles from './Landing.module.css';
 
@@ -48,10 +53,11 @@ const Landing = () => {
       </header>
       <section data-testid="bio-section" className={styles.bioSection}>
         <p className={styles.bioText}>
-          Full-stack senior software engineer with 7+ years of experience building web
-          applications with React, JavaScript, Go, and Python. I specialize in
-          modernizing legacy systems, implementing comprehensive testing
-          strategies, and creating enjoyable developer experiences that scale.
+          Full-stack senior software engineer with 7+ years of experience
+          building web applications with React, JavaScript, Go, and Python. I
+          specialize in modernizing legacy systems, implementing comprehensive
+          testing strategies, and creating enjoyable developer experiences that
+          scale.
         </p>
       </section>
       <Talks />

@@ -1,4 +1,4 @@
-import React from 'react';
+import { MockedProvider } from '@apollo/client/testing/react';
 import {
   cleanup,
   fireEvent,
@@ -6,8 +6,9 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
+import React from 'react';
+
 import '@testing-library/jest-dom';
-import { MockedProvider } from '@apollo/client/testing/react';
 import SpaceX, { GET_SHIPS } from './SpaceX';
 
 const mocks = [

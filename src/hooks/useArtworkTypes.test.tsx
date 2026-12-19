@@ -1,8 +1,10 @@
-import React from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import useArtworkTypes from './useArtworkTypes';
+import { renderHook, waitFor } from '@testing-library/react';
+
 import { mockArtworkTypesResponse } from './testData';
+import useArtworkTypes from './useArtworkTypes';
+
+import type React from 'react';
 
 global.fetch = jest.fn();
 
@@ -15,15 +17,10 @@ const createWrapper = () => {
     },
   });
 
-  return function TestQueryClientProviderWrapper({
-    children,
-  }: {
-    children: React.ReactNode;
-  }) {
-    return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    );
-  };
+  const QueryWrapper = ({ children }: { children: React.ReactNode }) => (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  );
+  return QueryWrapper;
 };
 
 describe('useArtworkTypes hook', () => {
@@ -34,6 +31,7 @@ describe('useArtworkTypes hook', () => {
   it('fetches artwork data with the provided search term', async () => {
     (fetch as jest.Mock).mockImplementation(() => {
       return Promise.resolve({
+        ok: true,
         json: () => Promise.resolve(mockArtworkTypesResponse),
       });
     });
@@ -42,7 +40,6 @@ describe('useArtworkTypes hook', () => {
       wrapper: createWrapper(),
     });
 
-    // Wait for the query to complete
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
     });

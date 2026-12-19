@@ -1,4 +1,4 @@
-export type ArtProps = {
+export interface ArtProps {
   id: number;
   title: string;
   artist_title?: string | null;
@@ -11,9 +11,9 @@ export type ArtProps = {
     height?: number;
     alt_text?: string;
   } | null;
-};
+}
 
-export type ArtworkResponse = {
+export interface ArtworkResponse {
   data: ArtProps[] | null;
   info: {
     license_text: string;
@@ -24,9 +24,9 @@ export type ArtworkResponse = {
     iiif_url: string;
     website_url: string;
   };
-};
+}
 
-export type CollectionResponse = {
+export interface CollectionResponse {
   preference: null;
   pagination: {
     total: number;
@@ -35,10 +35,10 @@ export type CollectionResponse = {
     total_pages: number;
     current_page: number;
   };
-  data: Array<{
+  data: {
     _score: number;
     id: number;
-  }>;
+  }[];
   info: {
     license_text: string;
     license_links: string[];
@@ -48,9 +48,9 @@ export type CollectionResponse = {
     iiif_url: string;
     website_url: string;
   };
-};
+}
 
-export type ArtworkTypesResponse = {
+export interface ArtworkTypesResponse {
   pagination: {
     total: number;
     limit: number;
@@ -59,9 +59,9 @@ export type ArtworkTypesResponse = {
     current_page: number;
     next_url?: string;
   };
-  data: Array<{
+  data: {
     title: string;
-  }>;
+  }[];
   info: {
     license_text: string;
     license_links: string[];
@@ -71,4 +71,4 @@ export type ArtworkTypesResponse = {
     iiif_url: string;
     website_url: string;
   };
-};
+}

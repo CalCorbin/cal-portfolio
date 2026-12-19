@@ -1,8 +1,10 @@
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
+import React from 'react';
+
 import '@testing-library/jest-dom';
 import Ship from './Ship';
-import { IShip } from './ShipInterface';
+
+import type { IShip } from './ShipInterface';
 
 const mockShip: IShip = {
   ship: {
@@ -30,7 +32,7 @@ describe('<Ship />', () => {
   afterEach(cleanup);
 
   it('should render weightless ship', () => {
-    delete mockShip?.ship.weight_lbs;
+    delete mockShip.ship.weight_lbs;
     render(<Ship ship={mockShip.ship} />);
     expect(screen.getByText(/Unknown/)).toBeInTheDocument();
   });

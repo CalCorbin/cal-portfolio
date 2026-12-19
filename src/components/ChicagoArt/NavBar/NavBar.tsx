@@ -1,8 +1,9 @@
-import styles from './NavBar.module.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHome } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
+
 import SearchBar from '../SearchBar/SearchBar';
+import styles from './NavBar.module.css';
 
 const NavBar = () => {
   return (
