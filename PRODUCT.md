@@ -16,7 +16,7 @@ calcorbin.com is Cal Corbin's personal developer portfolio. It exists to show th
 
 ## Positioning
 
-The site is itself a collection of working, interactive projects rather than screenshots or case studies. Visitors play and use the work directly.
+The site is itself a collection of working, interactive projects. Visitors play and use the work directly. The one exception is Rite Order, Cal's production app, which leads the project grid and gets a short case study at `/rite-order`, because a hiring manager cannot sign in to it.
 
 ## Operating Context
 
@@ -25,6 +25,7 @@ Hosted on Firebase Hosting as a statically exported Next.js site. Every pull req
 ## Capabilities and Constraints
 
 - Landing page with project cards linking to each project.
+- Rite Order case study (`/rite-order`): the lead project, a real screenshot with numbered notes on architecture, auth, data model, deployment and testing.
 - Projects: Chicago Art Institute explorer (live Art Institute of Chicago API), CatChat, TicTacToe, Minesweeper, HexClock, SpaceXQL.
 - Contact modal that submits via Formspree.
 - Static export only: no server runtime, and images are unoptimized globally.

@@ -8,6 +8,7 @@ const ROUTES = {
   CHICAGOART: '/chicago-art',
   TICTACTOE: '/tictactoe',
   MINESWEEPER: '/minesweeper',
+  RITEORDER: '/rite-order',
 };
 
 export default ROUTES;

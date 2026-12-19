@@ -3,7 +3,7 @@
 # usage: drive.sh <journey> [baseUrl]   (default http://localhost:3000)
 set -euo pipefail
 S="$(cd "$(dirname "$0")/.." && pwd)"
-J="${1:?journey: landing|landing-mobile|contact|chicago-art|cat-chat|tictactoe|minesweeper|hexclock}"
+J="${1:?journey: landing|landing-mobile|rite-order|contact|chicago-art|cat-chat|tictactoe|minesweeper|hexclock}"
 BASE="${2:-http://localhost:3000}"
 [ -f "$S/journeys/$J.js" ] || { echo "no journey $J" >&2; exit 2; }
 OUT="$S/evidence/$(date -u +%Y%m%dT%H%M%SZ)-$J"

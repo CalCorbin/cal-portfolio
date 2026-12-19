@@ -1,6 +1,6 @@
 ---
 name: verify-cal-portfolio
-description: Drive the cal-portfolio Next.js site (calcorbin.com) in a real browser with ego-browser and capture proof that a change works. Use after changing anything under src/ in cal-portfolio, or when asked to "verify", "smoke", or "screenshot" the landing page, contact form, Chicago Art explorer, Cat Chat, Tic Tac Toe, MineSweeper or HexClock, locally or on production.
+description: Drive the cal-portfolio Next.js site (calcorbin.com) in a real browser with ego-browser and capture proof that a change works. Use after changing anything under src/ in cal-portfolio, or when asked to "verify", "smoke", or "screenshot" the landing page, Rite Order case study, contact form, Chicago Art explorer, Cat Chat, Tic Tac Toe, MineSweeper or HexClock, locally or on production.
 ---
 
 # verify-cal-portfolio
@@ -37,13 +37,13 @@ Checks `/` returns 200 with `cal corbin`, the port owner's cwd is this repo (loc
 <skill-dir>/scripts/drive.sh <journey> [baseUrl]
 ```
 
-Journeys (`journeys/<name>.js`): `landing`, `landing-mobile` (phone widths with touch), `contact`, `chicago-art`, `cat-chat`, `tictactoe`, `minesweeper`, `hexclock`. `drive.sh` prepends `journeys/_lib.js`, substitutes `__BASE__`/`__OUT__`/`__JOURNEY__`, wraps the journey in try/catch, and always writes evidence. Output is one `ok`/`FAIL` line per check, then `PASS <journey>` or `FAIL <journey>: <reasons>`. Exit code is 0 only on PASS.
+Journeys (`journeys/<name>.js`): `landing`, `landing-mobile` (phone widths with touch), `rite-order`, `contact`, `chicago-art`, `cat-chat`, `tictactoe`, `minesweeper`, `hexclock`. `drive.sh` prepends `journeys/_lib.js`, substitutes `__BASE__`/`__OUT__`/`__JOURNEY__`, wraps the journey in try/catch, and always writes evidence. Output is one `ok`/`FAIL` line per check, then `PASS <journey>` or `FAIL <journey>: <reasons>`. Exit code is 0 only on PASS.
 
-All journeys run in ego-browser task space `verify-cal-portfolio`, page `p1`. They start from `/` and click the project card, as a visitor does. Read the feature file in `features/` before driving or changing a journey; `features/README.md` is the index.
+All journeys run in ego-browser task space `verify-cal-portfolio`, page `p1`. They start from `/` and click the project card, as a visitor does (for `rite-order`, the case-study link under the card). Read the feature file in `features/` before driving or changing a journey; `features/README.md` is the index.
 
 Driving rules learned on this app:
 - Wait for hydration before interacting: `ready(css)` in `_lib.js` waits for React props on the element. Before hydration, forms submit natively (Chicago Art goes to `/chicago-art?search=...`) and clicks do nothing. This race shows up on production, not on warm localhost.
-- Stable handles: `data-testid` (`landing-page`, `projects-section`, `card-image-<id>`, `card-overlay`, `search-input`, `search-button`, `home-icon`, `chat-input`, `send-button`, `You-<n>`, `Cat-<n>`, `home-screen`, `match-screen`, `turn-display`, `cell-<r>-<c>`, `board-cell`, `time-display`), cards as `[data-testid="projects-section"] a[href="<route>"]`, and ARIA labels `Open contact form`, `Close contact form`, `Enter a search term`, `View the code for <title> on GitHub`.
+- Stable handles: `data-testid` (`landing-page`, `projects-section`, `card-image-<id>`, `card-overlay`, `card-case-study-<id>`, `rite-order-page`, `pin-<note id>`, `search-input`, `search-button`, `home-icon`, `chat-input`, `send-button`, `You-<n>`, `Cat-<n>`, `home-screen`, `match-screen`, `turn-display`, `cell-<r>-<c>`, `board-cell`, `time-display`), cards as `[data-testid="projects-section"] a[href="<route>"]`, and ARIA labels `Open contact form`, `Close contact form`, `Enter a search term`, `View the code for <title> on GitHub`.
 - No `waitForTimeout`; wait on a condition with `until(fn, arg, timeout)`.
 
 ## Evidence
@@ -76,4 +76,4 @@ Finishes ego-browser task space `verify-cal-portfolio` (leaves it alone if the u
 | `scripts/cleanup.sh` | Finish task space, stop servers we started |
 | `journeys/_lib.js` | Prelude: task space, `check`, `ready`, `until`, `shot`, `openFromLanding`, `finish` |
 
-Run every journey: `for j in landing landing-mobile contact chicago-art cat-chat tictactoe minesweeper hexclock; do <skill-dir>/scripts/drive.sh $j [baseUrl]; done`
+Run every journey: `for j in landing landing-mobile rite-order contact chicago-art cat-chat tictactoe minesweeper hexclock; do <skill-dir>/scripts/drive.sh $j [baseUrl]; done`
