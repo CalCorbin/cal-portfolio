@@ -32,7 +32,6 @@ const Card = ({ data }: CardProps) => {
           src={data.img}
           width={288}
           height={240}
-          unoptimized
           data-testid={`card-image-${data.id}`}
         />
         <span

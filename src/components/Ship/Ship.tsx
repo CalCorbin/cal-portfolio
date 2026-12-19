@@ -26,7 +26,6 @@ const Ship = ({ ship }: IShip) => {
           alt="spacex ship"
           width={320}
           height={320}
-          unoptimized
           data-testid={`ship-image-${ship.id}`}
         />
       ) : (

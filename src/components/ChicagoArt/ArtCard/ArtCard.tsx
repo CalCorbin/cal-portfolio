@@ -28,7 +28,6 @@ const ArtCard = ({
           alt={thumbnail?.alt_text ?? title}
           width={300}
           height={300}
-          unoptimized
         />
         <div className={styles.artOverlay}>
           <div

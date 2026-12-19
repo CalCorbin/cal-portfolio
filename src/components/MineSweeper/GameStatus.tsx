@@ -36,7 +36,6 @@ const GameStatus = ({ mines, outcome, onReset }: GameStatusProps) => (
             alt="you win game"
             width={480}
             height={480}
-            unoptimized
           />
           <span>You Win!</span>
           <button

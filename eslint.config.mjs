@@ -68,6 +68,7 @@ export default defineConfig([
       parserOptions: {
         projectService: {
           allowDefaultProject: [
+            'next.config.ts',
             'cypress.config.ts',
             'jest.config.ts',
             'cypress/support/*.ts',
