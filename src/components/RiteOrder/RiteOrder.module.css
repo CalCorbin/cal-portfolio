@@ -5,12 +5,13 @@
   --muted: #333;
   --accent: #1e90ff;
   --tap: 2.75rem;
+  --marker: 1.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 4.5rem 1rem 6rem;
+  padding: 1rem 1rem 6rem;
   background-color: #fff;
   color: var(--ink);
   font-family: monospace;
@@ -105,25 +106,49 @@
   height: auto;
 }
 
-.pin {
-  position: absolute;
-  display: grid;
+.pin,
+.number {
+  display: inline-grid;
   place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  background-color: var(--ink);
-  color: #fff;
-  font-size: 1.125rem;
-  text-decoration: none;
-  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: var(--marker);
+  height: var(--marker);
+  border: 0.125rem solid var(--ink);
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
   transition:
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.25s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pin {
+  position: absolute;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.pin::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--marker) - var(--tap)) / 2);
+}
+
+.pin[data-active='true'],
+.note[data-active='true'] .number,
+.part:target .number {
+  background-color: var(--ink);
+  color: #fff;
 }
 
 .pin[data-active='true'] {
-  background-color: var(--accent);
-  transform: translate(-50%, -50%) scale(1.2);
+  transform: translate(-50%, -50%) scale(1.15);
 }
 
 .notes {
@@ -137,9 +162,9 @@
 
 .note {
   display: grid;
-  grid-template-columns: var(--tap) 1fr;
+  grid-template-columns: var(--marker) 1fr;
   gap: 1rem;
-  align-items: start;
+  align-items: baseline;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.6;
@@ -156,21 +181,6 @@
 .note[data-active='true'] strong {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
-}
-
-.note[data-active='true'] .number {
-  background-color: var(--accent);
-}
-
-.number {
-  display: inline-grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  background-color: var(--ink);
-  color: #fff;
-  letter-spacing: 0;
-  transition: background-color 0.25s ease;
 }
 
 .column {
@@ -208,6 +218,7 @@
 }
 
 .stack dt {
+  font-size: 1rem;
   letter-spacing: 0.2rem;
 }
 
@@ -238,14 +249,35 @@
   margin-top: 4rem;
 }
 
+.topNav {
+  width: 100%;
+  max-width: 67.5rem;
+  margin-bottom: 2.5rem;
+}
+
 .home {
   display: inline-flex;
   align-items: center;
+  gap: 0.75rem;
   min-height: var(--tap);
   color: var(--ink);
   font-size: 1rem;
   letter-spacing: 0.15rem;
   text-underline-offset: 0.3rem;
+}
+
+.home svg {
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .home:hover {
+    color: var(--accent);
+  }
+
+  .home:hover svg {
+    transform: translateX(-0.25rem);
+  }
 }
 
 @media (max-width: 56rem) {
@@ -257,22 +289,11 @@
   .column {
     margin-top: 3.5rem;
   }
-
-  .pin {
-    width: 2rem;
-    height: 2rem;
-    font-size: 1rem;
-  }
-
-  .pin::after {
-    content: '';
-    position: absolute;
-    inset: -.375rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .live,
+  .home svg,
   .pin,
   .number {
     transition: none;

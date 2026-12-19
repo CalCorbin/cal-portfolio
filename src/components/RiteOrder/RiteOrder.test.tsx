@@ -30,7 +30,9 @@ describe('RiteOrder', () => {
 
   it('points every screenshot pin at a section on the page', () => {
     const { container } = render(<RiteOrder />);
-    RITE_ORDER_NOTES.forEach((note) => {
+    const pinned = RITE_ORDER_NOTES.filter((note) => note.pin);
+    expect(screen.getAllByTestId(/^pin-/)).toHaveLength(pinned.length);
+    pinned.forEach((note) => {
       expect(screen.getByTestId(`pin-${note.id}`)).toHaveAttribute(
         'href',
         `#${note.id}`

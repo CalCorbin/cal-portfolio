@@ -2,7 +2,7 @@ export interface CaseStudyNote {
   id: string;
   title: string;
   summary: string;
-  pin: { left: string; top: string };
+  pin?: { left: string; top: string };
   body: string[];
 }
 
@@ -10,8 +10,8 @@ export const RITE_ORDER_URL = 'https://riteorder.com/';
 
 export const RITE_ORDER_IMAGE = {
   src: '/rite-order-seating-chart.jpg',
-  width: 1104,
-  height: 920,
+  width: 1656,
+  height: 1380,
   alt: "Rite Order's seating chart: three rows of singers colored by voice part, one empty alto seat, Ruth Okafor waiting to be seated, and a count for each voice part.",
 };
 
@@ -56,7 +56,7 @@ export const RITE_ORDER_NOTES: CaseStudyNote[] = [
     id: 'data-model',
     title: 'data model',
     summary: 'Every seat is a row, a side, and a position.',
-    pin: { left: '50%', top: '15.7%' },
+    pin: { left: '49.5%', top: '25%' },
     body: [
       'Ensembles and singers each carry an owner. Arrangements and seats inherit ownership through their parents, and a join table lets one singer sing in two choirs and stay one name on the roster.',
       'Deleting a singer empties their seat (ON DELETE SET NULL) instead of deleting it, so the chart keeps its shape.',
@@ -66,7 +66,7 @@ export const RITE_ORDER_NOTES: CaseStudyNote[] = [
     id: 'auth',
     title: 'auth',
     summary: 'Each name here is visible only to the director who added it.',
-    pin: { left: '37.9%', top: '53.5%' },
+    pin: { left: '43.6%', top: '44%' },
     body: [
       'The session is one JWT in an HttpOnly, SameSite=Lax cookie. Every route requires it unless it is on a short public allowlist, and handlers receive the user ID as a parameter. A lint rule stops any other code from reading it out of the request context.',
       "The ownership check lives in each query's WHERE clause. Another director's row returns 404, the same as a missing one, so the API never confirms it exists.",
@@ -75,8 +75,7 @@ export const RITE_ORDER_NOTES: CaseStudyNote[] = [
   {
     id: 'deployment',
     title: 'deployment',
-    summary: 'The whole app ships as one container.',
-    pin: { left: '100%', top: '100%' },
+    summary: 'Behind the chart, the whole app ships as one container.',
     body: [
       'GitHub Actions builds one distroless image that serves both the API and the built client, pushes it to ECR, redeploys App Runner, and checks that production is serving the new build. Terraform describes the rest.',
       'App Runner gives no shell, so admin tools, like creating a director account, run from my laptop against the production database.',

@@ -34,18 +34,20 @@ const Stage = () => {
             height={RITE_ORDER_IMAGE.height}
             preload
           />
-          {RITE_ORDER_NOTES.map((note, index) => (
-            <a
-              key={note.id}
-              className={styles.pin}
-              {...linkProps(note.id)}
-              style={note.pin}
-              aria-label={`${index + 1}: ${note.title}`}
-              data-testid={`pin-${note.id}`}
-            >
-              {index + 1}
-            </a>
-          ))}
+          {RITE_ORDER_NOTES.map((note, index) =>
+            note.pin ? (
+              <a
+                key={note.id}
+                className={styles.pin}
+                {...linkProps(note.id)}
+                style={note.pin}
+                aria-label={`${index + 1}: ${note.title}`}
+                data-testid={`pin-${note.id}`}
+              >
+                {index + 1}
+              </a>
+            ) : null
+          )}
         </div>
       </figure>
       <ol className={styles.notes}>

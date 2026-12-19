@@ -1,4 +1,4 @@
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import {
@@ -7,7 +7,6 @@ import {
   RITE_ORDER_URL,
 } from '../../constants/riteOrder';
 import ROUTES from '../../constants/routes';
-import BackButton from '../BackButton/BackButton';
 import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './RiteOrder.module.css';
 import Stage from './Stage';
@@ -21,7 +20,12 @@ const RiteOrder = () => (
       image={`https://calcorbin.com${RITE_ORDER_IMAGE.src}`}
       url={`https://calcorbin.com${ROUTES.RITEORDER}`}
     />
-    <BackButton />
+    <nav className={styles.topNav}>
+      <a className={styles.home} href={ROUTES.LANDING}>
+        <FontAwesomeIcon icon={faArrowLeft} />
+        all projects
+      </a>
+    </nav>
     <header className={styles.header}>
       <h1>rite order</h1>
       <p className={styles.lede}>{RITE_ORDER_LEDE}</p>
