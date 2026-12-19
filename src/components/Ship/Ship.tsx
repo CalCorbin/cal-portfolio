@@ -14,11 +14,7 @@ const Ship = ({ ship }: IShip) => {
   };
 
   return (
-    <div
-      className={styles['ship-card']}
-      data-testid={`ship-${ship.id}`}
-      key={ship.id}
-    >
+    <div className={styles['ship-card']} data-testid={`ship-${ship.id}`}>
       <h2>{ship.name}</h2>
       {ship.image ? (
         <Image

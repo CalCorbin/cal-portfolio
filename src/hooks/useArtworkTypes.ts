@@ -16,7 +16,7 @@ const useArtworkTypes = () => {
       const artworkTypes = (await fetchJson(
         url.toString()
       )) as ArtworkTypesResponse;
-      return artworkTypes.data.map((item: { title: string }) => item.title);
+      return artworkTypes.data.map((item) => item.title);
     },
   });
 };

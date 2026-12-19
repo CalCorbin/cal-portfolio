@@ -11,13 +11,15 @@ interface PaginationProps {
   };
 }
 
+const ARTIC_API_MAX_PAGES = 83;
+
 const Pagination = ({ page, pagination }: PaginationProps) => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   if (!pagination || pagination.total_pages <= 1) return null;
 
-  const totalPages = Math.min(pagination.total_pages, 83);
+  const totalPages = Math.min(pagination.total_pages, ARTIC_API_MAX_PAGES);
 
   const createPageHandler = (targetPage: number) => () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -38,41 +40,30 @@ const Pagination = ({ page, pagination }: PaginationProps) => {
           disabled={page === 1}
           ariaLabel="Previous page"
           isArrow
-          key="previous-arrow"
         >
           &larr;
         </PageButton>
 
-        {page > 2 && (
-          <PageButton onClick={handleFirstPage} key="first-page">
-            1
-          </PageButton>
-        )}
+        {page > 2 && <PageButton onClick={handleFirstPage}>1</PageButton>}
 
         {page > 3 && <span className={styles.ellipsis}>...</span>}
 
         {page > 1 && (
-          <PageButton onClick={handlePrevPage} key="previous-page">
-            {page - 1}
-          </PageButton>
+          <PageButton onClick={handlePrevPage}>{page - 1}</PageButton>
         )}
 
-        <PageButton isActive ariaCurrent="page" key="current-page">
+        <PageButton isActive ariaCurrent="page">
           {page}
         </PageButton>
 
         {page < totalPages && (
-          <PageButton onClick={handleNextPage} key="next-page">
-            {page + 1}
-          </PageButton>
+          <PageButton onClick={handleNextPage}>{page + 1}</PageButton>
         )}
 
         {page < totalPages - 2 && <span className={styles.ellipsis}>...</span>}
 
         {page < totalPages - 1 && (
-          <PageButton onClick={handleLastPage} key="last-page">
-            {totalPages}
-          </PageButton>
+          <PageButton onClick={handleLastPage}>{totalPages}</PageButton>
         )}
 
         <PageButton
@@ -80,7 +71,6 @@ const Pagination = ({ page, pagination }: PaginationProps) => {
           disabled={page === totalPages}
           ariaLabel="Next page"
           isArrow
-          key="next-arrow"
         >
           &rarr;
         </PageButton>

@@ -51,9 +51,7 @@ const useArtworkSearch = (
 
       if (!collectionData.length) return { data: [], pagination };
 
-      const ids = collectionData
-        .map((item: { id: number }) => item.id)
-        .join(',');
+      const ids = collectionData.map((item) => item.id).join(',');
 
       const artworkUrl = new URL(`${ARTIC_BASE_PATH}${ARTIC_ARTWORKS}`);
       artworkUrl.searchParams.set('ids', ids);
