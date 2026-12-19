@@ -1,6 +1,6 @@
 # Landing page
 
-The home page introduces Cal: name, job title, social links, bio, talks, and a grid of project cards. Hovering a card's image shows its description.
+The home page introduces Cal: name, job title, social links, bio, talks, and a grid of project cards. Hovering a card's image shows its description. On touch phones the layout reflows to one column, and each card shows its description under the title.
 
 ## Sub-features
 
@@ -9,6 +9,7 @@ The home page introduces Cal: name, job title, social links, bio, talks, and a g
 - `landing-bio` shows the bio paragraph.
 - `landing-cards` lists one card per project with title, image and link.
 - `landing-hover` reveals a card's description on mouse enter.
+- `landing-phone` fits phones down to 320px wide with no sideways scroll. On touch screens (`hover: none`), card descriptions show under the title, every link and button is at least 44x44, the talks arrows sit in a row under the player, and contact fields use 16px text so iOS does not zoom on focus.
 
 ## How to get to it (user POV)
 
@@ -21,9 +22,12 @@ Preconditions: doctor passes for the base URL.
 
 - **Render.** Run `scripts/drive.sh landing [baseUrl]`. `h1` is `cal corbin`; `[data-testid="about-me"]` contains `software engineer`; `cal-email`, `cal-linkedin`, `cal-github`, `cal-discord` have hrefs; `projects-section` holds 10 `a` cards with title and href (count recorded in `notes.landing.cards`).
 - **Hover.** The journey hovers `[data-testid="card-image-8"]` (Chicago Art). That card's `card-overlay` flips `aria-hidden` from `true` to `false`. Proof: `before.png` and `after-hover.png`.
+- **Phone.** Run `scripts/drive.sh landing-mobile [baseUrl]`. It emulates 375x812 and 320x640 phones with touch through CDP (`Emulation.setDeviceMetricsOverride` with `mobile: true`, `Emulation.setTouchEmulationEnabled`). At each width it checks no horizontal scroll, the Chicago Art card's `card-overlay` visible and in flow, no link or button under 44x44 inside `landing-page`, and the talks arrows in one row below the player. Then it taps `Open contact form` and checks the three fields are at least 16px. It clears the emulation at the end, even on failure. Proof: `after-375-top.png`, `after-375-cards.png`, `after-320-*.png`, `after-contact.png`, and the measurements in `notes.w375` and `notes.w320`.
 
 ## Gotchas
 
 - The hover handler toggles on every mouse enter, so a second hover hides the description again. Hover once per page load.
 - The card count changes whenever `src/constants/projects.ts` changes. The journey checks for at least one card, not a fixed number.
+- With `mobile: true`, Chrome widens the layout viewport to fit content that overflows, so `innerWidth` grows with the overflow. Compare `scrollWidth` with the emulated width, not with `innerWidth`.
+- Phone emulation is Chromium only. It proves layout and media queries, not real iOS Safari touch or the notch safe area.
 - Card images load from Pexels and Unsplash. A missing image shows the `alt` text and is not a journey failure.
