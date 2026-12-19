@@ -35,3 +35,6 @@ yarn-error.log*
 
 # cypress
 cypress/screenshots
+# verify-cal-portfolio run artifacts
+.claude/skills/verify-cal-portfolio/evidence/
+.claude/skills/verify-cal-portfolio/.run/
