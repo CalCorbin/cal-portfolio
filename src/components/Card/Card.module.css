@@ -1,29 +1,72 @@
-.simpleCard {
+.cardSlot {
   display: flex;
   flex-direction: column;
-  align-items: center;
   border-right: solid black .8rem;
   border-bottom: solid black .8rem;
   border-top: solid black .2rem;
   border-left: solid black .2rem;
   box-sizing: border-box;
-  padding: .5rem .5rem 1.25rem;
   width: 100%;
   min-height: 22rem;
-  text-decoration: none;
-  color: black;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (hover: hover) {
-  .simpleCard:hover {
+  .cardSlot:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   }
 }
 
-.simpleCard:active {
+.cardSlot:has(a:active) {
   transform: translate(2px, 2px);
+}
+
+.simpleCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: .5rem .5rem 1.25rem;
+  text-decoration: none;
+  color: black;
+}
+
+.caseStudy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  margin: 0 1.25rem 1rem;
+  padding-top: .5rem;
+  border-top: .1rem solid black;
+  color: black;
+  font-size: 1rem;
+  letter-spacing: .15rem;
+  text-decoration: underline;
+  text-underline-offset: .3rem;
+  transition: color 0.2s ease;
+}
+
+.caseStudy svg {
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .caseStudy:hover {
+    color: #1e90ff;
+  }
+
+  .caseStudy:hover svg {
+    transform: translateX(.25rem);
+  }
+}
+
+.caseStudy:focus-visible,
+.simpleCard:focus-visible {
+  outline: .2rem solid #1e90ff;
+  outline-offset: .25rem;
 }
 
 .imageWrapper {

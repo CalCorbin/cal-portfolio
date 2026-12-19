@@ -31,6 +31,7 @@ Each feature file has an H1, one paragraph of user-visible behavior, then four H
 | Feature | Route | Journey | File |
 | --- | --- | --- | --- |
 | Landing page | `/` | `landing`, `landing-mobile` | [landing.md](landing.md) |
+| Rite Order case study | `/` (lead card), `/rite-order` | `landing`, `rite-order` | [rite-order.md](rite-order.md) |
 | Contact form | `/` (sticky button) | `contact` | [contact.md](contact.md) |
 | Chicago Art Institute Explorer | `/chicago-art`, `/chicago-art/search?q=` | `chicago-art` | [chicago-art.md](chicago-art.md) |
 | Cat Chat | `/catchat` | `cat-chat` | [cat-chat.md](cat-chat.md) |
@@ -38,4 +39,4 @@ Each feature file has an H1, one paragraph of user-visible behavior, then four H
 | MineSweeper | `/minesweeper` | `minesweeper` | [minesweeper.md](minesweeper.md) |
 | HexClock | `/hexclock` | `hexclock` | [hexclock.md](hexclock.md) |
 
-Not mapped: `/spacexql` (no landing card; depends on a third-party SpaceX GraphQL endpoint), and external project cards (Dohyō Chat, Furbot, Star Trek Elevator, Cacti Corral, TDD) that leave the site. Cypress specs in `cypress/e2e/` cover those GitHub links.
+Not mapped: `/spacexql` (no landing card; depends on a third-party SpaceX GraphQL endpoint), the Rite Order card's own link to riteorder.com, and external project cards (Dohyō Chat, Furbot, Star Trek Elevator, Cacti Corral, TDD) that leave the site. Cypress specs in `cypress/e2e/` cover those GitHub links.

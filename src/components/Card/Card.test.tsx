@@ -59,4 +59,21 @@ describe('Card', () => {
       'false'
     );
   });
+
+  it('should not render a case study link when the project has none', () => {
+    prepareComponent();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('should render a case study link next to the card link', () => {
+    prepareComponent({
+      data: { ...initialProps.data, caseStudy: '/case-study' },
+    });
+    expect(
+      screen.getByRole('link', { name: /read the case study/ })
+    ).toHaveAttribute('href', '/case-study');
+    expect(
+      screen.getByRole('link', { name: new RegExp(initialProps.data.title) })
+    ).toHaveAttribute('href', initialProps.data.link);
+  });
 });

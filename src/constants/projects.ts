@@ -1,14 +1,24 @@
 import ROUTES from './routes';
 
-interface Project {
+export interface Project {
   id: number;
   title: string;
   img: string;
   link: string;
   description: string;
+  caseStudy?: string;
 }
 
 const PROJECTS: Project[] = [
+  {
+    id: 12,
+    title: 'Rite Order',
+    link: 'https://riteorder.com/',
+    img: '/rite-order-seating-chart.jpg',
+    description:
+      'A drag-and-drop seating chart for choir directors. I built it solo, Go to React to AWS.',
+    caseStudy: ROUTES.RITEORDER,
+  },
   {
     id: 11,
     title: 'Dohyō Chat',
