@@ -12,6 +12,13 @@ import styles from './RiteOrder.module.css';
 import Stage from './Stage';
 import WriteUp from './WriteUp';
 
+const liveLink = (
+  <a className={styles.live} href={RITE_ORDER_URL}>
+    open riteorder.com
+    <FontAwesomeIcon icon={faArrowRight} />
+  </a>
+);
+
 const RiteOrder = () => (
   <div data-testid="rite-order-page" className={styles.page}>
     <MetaDataTags
@@ -29,18 +36,12 @@ const RiteOrder = () => (
     <header className={styles.header}>
       <h1>rite order</h1>
       <p className={styles.lede}>{RITE_ORDER_LEDE}</p>
-      <a className={styles.live} href={RITE_ORDER_URL}>
-        open riteorder.com
-        <FontAwesomeIcon icon={faArrowRight} />
-      </a>
+      {liveLink}
     </header>
     <Stage />
     <WriteUp />
     <footer className={styles.close}>
-      <a className={styles.live} href={RITE_ORDER_URL}>
-        open riteorder.com
-        <FontAwesomeIcon icon={faArrowRight} />
-      </a>
+      {liveLink}
       <a className={styles.home} href={ROUTES.LANDING}>
         back to all projects
       </a>

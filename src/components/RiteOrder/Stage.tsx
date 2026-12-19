@@ -6,22 +6,22 @@ import styles from './RiteOrder.module.css';
 
 const Stage = () => {
   const [active, setActive] = useState<string | null>(null);
-  const linkProps = (id: string) => ({
-    href: `#${id}`,
-    'data-active': active === id,
-    onMouseEnter: () => {
+  const linkProps = (id: string) => {
+    const show = () => {
       setActive(id);
-    },
-    onMouseLeave: () => {
+    };
+    const hide = () => {
       setActive(null);
-    },
-    onFocus: () => {
-      setActive(id);
-    },
-    onBlur: () => {
-      setActive(null);
-    },
-  });
+    };
+    return {
+      href: `#${id}`,
+      'data-active': active === id,
+      onMouseEnter: show,
+      onFocus: show,
+      onMouseLeave: hide,
+      onBlur: hide,
+    };
+  };
 
   return (
     <section className={styles.stage} aria-label="Rite Order, annotated">
