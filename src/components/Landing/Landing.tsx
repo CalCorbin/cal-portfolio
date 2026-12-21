@@ -74,6 +74,13 @@ const Landing = () => {
             <FontAwesomeIcon size="2x" icon={faDiscord} />
           </a>
         </div>
+        <a
+          data-testid="cal-email-text"
+          className={styles.email}
+          href="mailto:calcorbin@gmail.com"
+        >
+          calcorbin@gmail.com
+        </a>
       </header>
       <main className={styles.main}>
         <Bio />

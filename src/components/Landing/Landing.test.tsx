@@ -38,6 +38,11 @@ describe('<Landing />', () => {
     expect(screen.getByTestId('cal-discord')).toBeInTheDocument();
   });
 
+  it('should show a plain-text email address visitors can copy', () => {
+    const email = screen.getByRole('link', { name: 'calcorbin@gmail.com' });
+    expect(email).toHaveAttribute('href', 'mailto:calcorbin@gmail.com');
+  });
+
   it('should name each social link and wrap page content in a main landmark', () => {
     for (const name of [
       'Email Cal',
