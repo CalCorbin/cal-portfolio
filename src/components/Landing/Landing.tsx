@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
 import ContactModal from '../../components/ContactModal/ContactModal';
+import Bio from '../../components/Landing/Bio/Bio';
 import Projects from '../../components/Landing/Projects/Projects';
 import Talks from '../../components/Landing/Talks/Talks';
 import {
@@ -74,15 +75,7 @@ const Landing = () => {
           </a>
         </div>
       </header>
-      <section data-testid="bio-section" className={styles.bioSection}>
-        <p className={styles.bioText}>
-          Hi, I&apos;m Cal. I&apos;m a senior engineer who likes the unglamorous
-          work that makes teams faster: untangling legacy code, writing tests
-          people trust, and smoothing out the developer experience. A decade of
-          building for the web, mostly in JavaScript, TypeScript, Go, and
-          Python. Try the projects below, then say hello.
-        </p>
-      </section>
+      <Bio />
       <Talks />
       <Projects />
       <ContactModal />

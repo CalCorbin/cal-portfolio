@@ -1,0 +1,63 @@
+.bio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0.5rem auto 3.5rem;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.bio p {
+  margin: 0;
+}
+
+.lead {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: bold;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #000;
+  text-wrap: balance;
+}
+
+.mark {
+  padding-bottom: 0.05em;
+  background: linear-gradient(#000, #000) no-repeat left bottom / 100% 0.18em;
+  animation: underline 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes underline {
+  from {
+    background-size: 0% 0.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+  }
+}
+
+.strengths {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  line-height: 1.35;
+  color: #000;
+  text-wrap: balance;
+}
+
+.bio .stack {
+  margin-top: 1.5rem;
+  max-width: 44ch;
+  color: #555;
+  text-wrap: balance;
+}
