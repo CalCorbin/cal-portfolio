@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 
 import '@testing-library/jest-dom';
 import LandingPage from './Landing';
@@ -12,6 +12,11 @@ jest.mock('next/head', () => ({
 
 const metaContent = (selector: string) =>
   document.querySelector(selector)?.getAttribute('content');
+
+const cardTitles = (region: HTMLElement) =>
+  within(region)
+    .getAllByRole('img')
+    .map((img) => img.getAttribute('alt'));
 
 describe('<Landing />', () => {
   beforeEach(() => {
@@ -75,5 +80,29 @@ describe('<Landing />', () => {
         ],
       },
     });
+  });
+
+  it('should lead with substantive work and group playful builds underneath', () => {
+    const work = screen.getByRole('region', { name: 'projects' });
+    const play = screen.getByRole('region', { name: 'playground' });
+
+    expect(
+      work.compareDocumentPosition(play) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(cardTitles(work)).toEqual([
+      'Rite Order',
+      'Chicago Art Institute Explorer',
+      'Test Driven Development',
+    ]);
+    expect(cardTitles(play)[0]).toBe('Dumpling Ninja');
+    expect(cardTitles(play)).toEqual(
+      expect.arrayContaining([
+        'Dohyō Chat',
+        'Cat Chat',
+        'MineSweeper',
+        'HexClock',
+        'Tic Tac Toe',
+      ])
+    );
   });
 });

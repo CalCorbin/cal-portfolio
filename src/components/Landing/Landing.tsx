@@ -7,8 +7,8 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
-import Card from '../../components/Card/Card';
 import ContactModal from '../../components/ContactModal/ContactModal';
+import Projects from '../../components/Landing/Projects/Projects';
 import Talks from '../../components/Landing/Talks/Talks';
 import {
   GITHUB_URL,
@@ -19,7 +19,6 @@ import {
   PROFILE_TITLE,
   SITE_URL,
 } from '../../constants/profile';
-import PROJECTS from '../../constants/projects';
 import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './Landing.module.css';
 
@@ -85,12 +84,7 @@ const Landing = () => {
         </p>
       </section>
       <Talks />
-      <h2>projects</h2>
-      <div data-testid="projects-section" className={styles.projectsContainer}>
-        {PROJECTS.map((project) => (
-          <Card key={project.id} data={project} />
-        ))}
-      </div>
+      <Projects />
       <ContactModal />
     </div>
   );
