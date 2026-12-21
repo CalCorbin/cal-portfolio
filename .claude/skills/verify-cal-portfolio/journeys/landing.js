@@ -1,4 +1,4 @@
-// journey: landing (read-only). Header, socials, talks, project cards, hover description.
+// journey: landing (read-only). Head metadata, header, socials, talks, project cards, hover description.
 await page.goto(BASE + "/");
 check(await until(() => !!document.querySelector('[data-testid="landing-page"]')), "landing-page rendered");
 check(await ready('[data-testid="card-image-8"]'), "landing hydrated");
@@ -20,6 +20,32 @@ check(l.cards.length >= 1 && l.cards.every((c) => c.title && c.href), l.cards.le
 check(l.cards[0]?.title === "Rite Order" && l.cards[0]?.href === "https://riteorder.com/", "lead card is Rite Order -> riteorder.com (" + JSON.stringify(l.cards[0]) + ")");
 check(l.caseStudies.length === 1 && l.caseStudies[0].href === "/rite-order", "Rite Order card carries the case-study link (" + JSON.stringify(l.caseStudies) + ")");
 check(l.contactButton, "'work with me' contact button present");
+const head = await page.evaluate(async () => {
+  const meta = (sel) => document.querySelector(sel)?.getAttribute("content");
+  const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || "{}");
+  const og = meta('meta[property="og:image"]');
+  const ogImage = og ? await fetch(new URL(og).pathname).then((r) => r.ok && r.headers.get("content-type"), () => false) : false;
+  return {
+    lang: document.documentElement.lang,
+    title: document.title,
+    description: meta('meta[name="description"]'),
+    canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+    og: ["title", "description", "image", "url", "type"].map((k) => [k, meta(`meta[property="og:${k}"]`)]),
+    twitter: ["card", "title", "description", "image"].map((k) => [k, meta(`meta[name="twitter:${k}"]`)]),
+    ogImage,
+    ld: { type: ld["@type"], person: ld.mainEntity?.["@type"], sameAs: ld.mainEntity?.sameAs },
+  };
+});
+notes.head = head;
+check(head.lang === "en", "<html lang> is en (" + head.lang + ")");
+check(/Cal Corbin/.test(head.title), "document title set (" + head.title + ")");
+check(!!head.description, "meta description set");
+check(head.canonical === "https://calcorbin.com/", "canonical is https://calcorbin.com/ (" + head.canonical + ")");
+check(head.og.every(([, v]) => v), "og:title/description/image/url/type all set");
+check(head.twitter.every(([, v]) => v), "twitter:card/title/description/image all set");
+check(head.ogImage === "image/png", "og.png served by this base as image/png (" + head.ogImage + ")");
+check(head.ld.type === "ProfilePage" && head.ld.person === "Person", "JSON-LD is ProfilePage with Person mainEntity");
+check(JSON.stringify(head.ld.sameAs) === JSON.stringify(["https://www.linkedin.com/in/calcorbin/", "https://github.com/CalCorbin"]), "JSON-LD sameAs lists LinkedIn and GitHub");
 const before = await page.evaluate(() => document.querySelector('[data-testid="card-image-8"]')?.closest("a")?.querySelector('[data-testid="card-overlay"]')?.getAttribute("aria-hidden"));
 await shot("before");
 await page.hover('loc=css:[data-testid="card-image-8"]');

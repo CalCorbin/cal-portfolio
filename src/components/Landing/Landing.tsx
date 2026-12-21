@@ -10,12 +10,29 @@ import React from 'react';
 import Card from '../../components/Card/Card';
 import ContactModal from '../../components/ContactModal/ContactModal';
 import Talks from '../../components/Landing/Talks/Talks';
+import {
+  GITHUB_URL,
+  LINKEDIN_URL,
+  PROFILE_DESCRIPTION,
+  PROFILE_IMAGE,
+  PROFILE_JSON_LD,
+  PROFILE_TITLE,
+  SITE_URL,
+} from '../../constants/profile';
 import PROJECTS from '../../constants/projects';
+import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './Landing.module.css';
 
 const Landing = () => {
   return (
     <div data-testid="landing-page" className={styles.landing}>
+      <MetaDataTags
+        title={PROFILE_TITLE}
+        description={PROFILE_DESCRIPTION}
+        image={PROFILE_IMAGE}
+        url={SITE_URL}
+        jsonLd={PROFILE_JSON_LD}
+      />
       <header data-testid="header-title" className={styles.header}>
         <h1>cal corbin</h1>
         <div data-testid="about-me" className={styles.jobTitle}>
@@ -34,7 +51,7 @@ const Landing = () => {
             aria-label="Cal on LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.linkedin.com/in/calcorbin/"
+            href={LINKEDIN_URL}
           >
             <FontAwesomeIcon size="2x" icon={faLinkedin} />
           </a>
@@ -43,7 +60,7 @@ const Landing = () => {
             aria-label="Cal on GitHub"
             target="_blank"
             rel="noopener noreferrer"
-            href="https://github.com/CalCorbin"
+            href={GITHUB_URL}
           >
             <FontAwesomeIcon size="2x" icon={faGithub} />
           </a>
