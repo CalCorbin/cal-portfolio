@@ -23,9 +23,11 @@ const logInitialPageView = async () => {
 
 void logInitialPageView();
 
-const App = ({ Component, pageProps }: AppProps) => {
-  const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: Infinity } },
+});
 
+const App = ({ Component, pageProps }: AppProps) => {
   return (
     <QueryClientProvider client={queryClient}>
       <Component {...pageProps} />
