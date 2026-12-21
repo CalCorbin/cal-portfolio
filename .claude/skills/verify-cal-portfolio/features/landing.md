@@ -4,6 +4,7 @@ The home page introduces Cal: name, job title, social links, bio, talks, and a g
 
 ## Sub-features
 
+- `landing-head` sets `<html lang="en">` (from `src/pages/_document.tsx`), the title, meta description, canonical `https://calcorbin.com/`, Open Graph and Twitter card tags with `/og.png`, and `ProfilePage` JSON-LD whose `Person` `sameAs` lists LinkedIn and GitHub.
 - `landing-header` shows `cal corbin` and the job title.
 - `landing-socials` links email, LinkedIn, GitHub and Discord.
 - `landing-bio` shows the bio paragraph.
@@ -21,6 +22,7 @@ The home page introduces Cal: name, job title, social links, bio, talks, and a g
 Preconditions: doctor passes for the base URL.
 
 - **Render.** Run `scripts/drive.sh landing [baseUrl]`. `h1` is `cal corbin`; `[data-testid="about-me"]` contains `software engineer`; `cal-email`, `cal-linkedin`, `cal-github`, `cal-discord` have hrefs; `projects-section` holds one `article > a:first-child` card per project with title (image alt) and href, recorded in `notes.landing.cards`. The first is Rite Order -> `https://riteorder.com/`, and its case-study link goes to `/rite-order`.
+- **Head.** The same run reads `<html lang>`, `document.title`, the description, canonical, `og:*` and `twitter:*` tags, and the JSON-LD script, and fetches the `og:image` path from the base to confirm it is served as `image/png`. Values land in `notes.head`.
 - **Hover.** The journey hovers `[data-testid="card-image-8"]` (Chicago Art). That card's `card-overlay` flips `aria-hidden` from `true` to `false`. Proof: `before.png` and `after-hover.png`.
 - **Phone.** Run `scripts/drive.sh landing-mobile [baseUrl]`. It emulates 375x812 and 320x640 phones with touch through CDP (`Emulation.setDeviceMetricsOverride` with `mobile: true`, `Emulation.setTouchEmulationEnabled`). At each width it checks no horizontal scroll, the Chicago Art card's `card-overlay` visible and in flow, no link or button under 44x44 inside `landing-page`, and the talks arrows in one row below the player. Then it taps `Open contact form` and checks the three fields are at least 16px. It clears the emulation at the end, even on failure. Proof: `after-375-top.png`, `after-375-cards.png`, `after-320-*.png`, `after-contact.png`, and the measurements in `notes.w375` and `notes.w320`.
 
