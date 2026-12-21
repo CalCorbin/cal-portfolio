@@ -33,6 +33,14 @@ describe('Card', () => {
     expect(screen.getByTestId('card-image-1')).toBeInTheDocument();
   });
 
+  it('should lazy-load the image with reserved dimensions', () => {
+    prepareComponent();
+    const image = screen.getByTestId('card-image-1');
+    expect(image).toHaveAttribute('loading', 'lazy');
+    expect(image).toHaveAttribute('width', '288');
+    expect(image).toHaveAttribute('height', '240');
+  });
+
   it('should render link', () => {
     prepareComponent();
     expect(screen.getByRole('link')).toHaveAttribute(
