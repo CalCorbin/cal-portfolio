@@ -6,7 +6,7 @@ const l = await page.evaluate(() => ({
   h1: document.querySelector("h1")?.textContent,
   title: document.querySelector('[data-testid="about-me"]')?.textContent,
   socials: ["cal-email", "cal-linkedin", "cal-github", "cal-discord"].map((t) => document.querySelector(`[data-testid="${t}"]`)?.getAttribute("href")),
-  cards: [...document.querySelectorAll('[data-testid="projects-section"] > article > a:first-child')].map((a) => ({ title: a.querySelector("img")?.alt, href: a.getAttribute("href") })),
+  cards: [...document.querySelectorAll('[data-testid="projects-section"] article > a:first-child')].map((a) => ({ title: a.querySelector("img")?.alt, href: a.getAttribute("href") })),
   caseStudies: [...document.querySelectorAll('[data-testid^="card-case-study-"]')].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") })),
   bio: !!document.querySelector('[data-testid="bio-section"]')?.textContent.trim(),
   contactButton: !!document.querySelector('button[aria-label="Open contact form"]'),

@@ -101,31 +101,3 @@
   }
 }
 
-.projectsContainer {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 22rem));
-  justify-content: center;
-  gap: 3rem 2rem;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 72rem;
-  padding: 2rem 1rem 7rem;
-}
-
-.bioSection {
-  max-width: 680px;
-  margin: 2rem auto 3rem;
-  padding: 0 1.5rem;
-  text-align: center;
-}
-
-.bioText {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: #333;
-  font-weight: 300;
-  letter-spacing: .1rem;
-  @media (min-width: 640px) {
-    letter-spacing: inherit;
-  }
-}

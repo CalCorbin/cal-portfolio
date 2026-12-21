@@ -7,8 +7,9 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
-import Card from '../../components/Card/Card';
 import ContactModal from '../../components/ContactModal/ContactModal';
+import Bio from '../../components/Landing/Bio/Bio';
+import Projects from '../../components/Landing/Projects/Projects';
 import Talks from '../../components/Landing/Talks/Talks';
 import {
   GITHUB_URL,
@@ -19,7 +20,6 @@ import {
   PROFILE_TITLE,
   SITE_URL,
 } from '../../constants/profile';
-import PROJECTS from '../../constants/projects';
 import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './Landing.module.css';
 
@@ -75,22 +75,9 @@ const Landing = () => {
           </a>
         </div>
       </header>
-      <section data-testid="bio-section" className={styles.bioSection}>
-        <p className={styles.bioText}>
-          Full-stack senior software engineer with 7+ years of experience
-          building web applications with React, JavaScript, Go, and Python. I
-          specialize in modernizing legacy systems, implementing comprehensive
-          testing strategies, and creating enjoyable developer experiences that
-          scale.
-        </p>
-      </section>
+      <Bio />
       <Talks />
-      <h2>projects</h2>
-      <div data-testid="projects-section" className={styles.projectsContainer}>
-        {PROJECTS.map((project) => (
-          <Card key={project.id} data={project} />
-        ))}
-      </div>
+      <Projects />
       <ContactModal />
     </div>
   );

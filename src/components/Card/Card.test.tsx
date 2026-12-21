@@ -11,6 +11,7 @@ describe('Card', () => {
   const initialProps: CardProps = {
     data: {
       id: 1,
+      kind: 'play',
       title: 'Star Trek Next Generation Elevator Game',
       link: 'https://github.com/CalCorbin/elevatorGame',
       img: 'https://images.unsplash.com/photo-1550479023-2a811e19dfd3',

@@ -1,7 +1,10 @@
 import ROUTES from './routes';
 
+export type ProjectKind = 'work' | 'play';
+
 export interface Project {
   id: number;
+  kind: ProjectKind;
   title: string;
   img: string;
   link: string;
@@ -12,6 +15,7 @@ export interface Project {
 const PROJECTS: Project[] = [
   {
     id: 12,
+    kind: 'work',
     title: 'Rite Order',
     link: 'https://riteorder.com/',
     img: '/rite-order-seating-chart.jpg',
@@ -20,7 +24,17 @@ const PROJECTS: Project[] = [
     caseStudy: ROUTES.RITEORDER,
   },
   {
+    id: 13,
+    kind: 'play',
+    title: 'Dumpling Ninja',
+    link: 'https://dumpling-ninja-pink.vercel.app/',
+    img: '/dumpling-ninja.jpg',
+    description:
+      "A math game I built with AI, based on my son's exact school curriculum.",
+  },
+  {
     id: 11,
+    kind: 'play',
     title: 'Dohyō Chat',
     link: 'https://dohyo-chat.fly.dev/',
     img: 'https://images.pexels.com/photos/35827169/pexels-photo-35827169.jpeg',
@@ -28,6 +42,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 8,
+    kind: 'work',
     title: 'Chicago Art Institute Explorer',
     link: ROUTES.CHICAGOART,
     img: 'https://images.pexels.com/photos/27991637/pexels-photo-27991637/free-photo-of-a-lion-statue-is-standing-in-the-middle-of-a-city-street.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
@@ -36,6 +51,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 10,
+    kind: 'play',
     title: 'MineSweeper',
     link: ROUTES.MINESWEEPER,
     img: 'https://images.pexels.com/photos/4811240/pexels-photo-4811240.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
@@ -44,6 +60,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 6,
+    kind: 'play',
     title: 'HexClock',
     link: ROUTES.HEXCLOCK,
     img: 'https://images.unsplash.com/photo-1550534791-2677533605ab',
@@ -51,6 +68,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 7,
+    kind: 'play',
     title: 'Furbot: The Discord Bot',
     link: 'https://github.com/CalCorbin/furbot',
     img: 'https://images.pexels.com/photos/5418837/pexels-photo-5418837.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
@@ -58,6 +76,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 4,
+    kind: 'play',
     title: 'Cat Chat',
     link: ROUTES.CATCHAT,
     img: 'https://images.unsplash.com/photo-1549545931-59bf067af9ab',
@@ -66,6 +85,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 9,
+    kind: 'play',
     title: 'Tic Tac Toe',
     link: ROUTES.TICTACTOE,
     img: 'https://images.pexels.com/photos/3400795/pexels-photo-3400795.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
@@ -73,6 +93,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 1,
+    kind: 'play',
     title: 'Star Trek Elevator Game',
     link: 'https://github.com/CalCorbin/elevatorGame',
     img: 'https://images.unsplash.com/photo-1550479023-2a811e19dfd3',
@@ -80,6 +101,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 2,
+    kind: 'play',
     title: 'Cacti Corral',
     link: 'https://github.com/CalCorbin/cacti-corral',
     img: 'https://images.unsplash.com/photo-1528475478853-5b89bed65c4c',
@@ -87,11 +109,27 @@ const PROJECTS: Project[] = [
   },
   {
     id: 5,
+    kind: 'work',
     title: 'Test Driven Development',
-    link: 'https://github.com/CalCorbin/cal-portfolio/blob/main/src/components/CatChat/CatChat.test.tsx',
+    link: 'https://github.com/CalCorbin/deck-graph/blob/main/src/services/cards.service.test.ts',
     img: 'https://images.unsplash.com/photo-1546833998-877b37c2e5c6',
     description:
-      'A example of Test Driven Development using Jest and React Testing Library.',
+      'Jest tests for a rate-limited API client: success, failures, network errors, and request pacing with fake timers.',
+  },
+];
+
+export interface ProjectGroup {
+  kind: ProjectKind;
+  heading: string;
+  blurb?: string;
+}
+
+export const PROJECT_GROUPS: ProjectGroup[] = [
+  { kind: 'work', heading: 'projects' },
+  {
+    kind: 'play',
+    heading: 'playground',
+    blurb: 'Games, toys, and experiments I built because they sounded fun.',
   },
 ];
 
