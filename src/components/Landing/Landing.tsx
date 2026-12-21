@@ -76,11 +76,11 @@ const Landing = () => {
       </header>
       <section data-testid="bio-section" className={styles.bioSection}>
         <p className={styles.bioText}>
-          Full-stack senior software engineer with 7+ years of experience
-          building web applications with React, JavaScript, Go, and Python. I
-          specialize in modernizing legacy systems, implementing comprehensive
-          testing strategies, and creating enjoyable developer experiences that
-          scale.
+          Hi, I&apos;m Cal. I&apos;m a senior engineer who likes the unglamorous
+          work that makes teams faster: untangling legacy code, writing tests
+          people trust, and smoothing out the developer experience. A decade of
+          building for the web, mostly in JavaScript, TypeScript, Go, and
+          Python. Try the projects below, then say hello.
         </p>
       </section>
       <Talks />
