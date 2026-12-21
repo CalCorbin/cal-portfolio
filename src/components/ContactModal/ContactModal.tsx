@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import ContactForm from './ContactForm';
 import styles from './ContactModal.module.css';
@@ -20,9 +20,40 @@ const sendContactForm = async (data: FormData): Promise<FormState> => {
   }
 };
 
+const focusableIn = (node: HTMLElement) =>
+  Array.from(
+    node.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), textarea:not([disabled])'
+    )
+  );
+
+const focusFirstField = (node: HTMLDivElement | null) => {
+  if (!node) return;
+  (node.querySelector('input') ?? focusableIn(node)[0]).focus();
+};
+
+const keepTabInside = (e: React.KeyboardEvent<HTMLElement>) => {
+  const items = focusableIn(e.currentTarget);
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+};
+
 const ContactModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>('idle');
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+
+  const close = () => {
+    setIsOpen(false);
+    openButtonRef.current?.focus();
+  };
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,26 +64,32 @@ const ContactModal = () => {
   return (
     <>
       <button
+        ref={openButtonRef}
         className={styles.stickyButton}
         onClick={() => {
           setIsOpen(true);
         }}
-        aria-label="Open contact form"
+        aria-label="work with me"
       >
-        🤝 work with me
+        <span aria-hidden="true">🤝</span> work with me
       </button>
 
       {isOpen ? (
         <div
           className={styles.overlay}
           role="presentation"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') close();
+            if (e.key === 'Tab') keepTabInside(e);
+          }}
           onClick={(e) => {
             if (e.target === e.currentTarget) {
-              setIsOpen(false);
+              close();
             }
           }}
         >
           <div
+            ref={focusFirstField}
             className={styles.modal}
             role="dialog"
             aria-modal="true"
@@ -60,9 +97,7 @@ const ContactModal = () => {
           >
             <button
               className={styles.closeButton}
-              onClick={() => {
-                setIsOpen(false);
-              }}
+              onClick={close}
               aria-label="Close contact form"
             >
               ×

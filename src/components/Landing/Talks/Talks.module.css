@@ -55,9 +55,16 @@
 
 .videoTitle {
   text-align: center;
-  margin: 1rem 0 0.5rem;
+  margin: 1rem 0 0.25rem;
   font-size: 1.25rem;
   font-weight: 500;
+}
+
+.videoVenue {
+  text-align: center;
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  opacity: 0.75;
 }
 
 .videoPagination {

@@ -9,7 +9,7 @@ const l = await page.evaluate(() => ({
   cards: [...document.querySelectorAll('[data-testid="projects-section"] article > a:first-child')].map((a) => ({ title: a.querySelector("img")?.alt, href: a.getAttribute("href") })),
   caseStudies: [...document.querySelectorAll('[data-testid^="card-case-study-"]')].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") })),
   bio: !!document.querySelector('[data-testid="bio-section"]')?.textContent.trim(),
-  contactButton: !!document.querySelector('button[aria-label="Open contact form"]'),
+  contactButton: !!document.querySelector('button[aria-label="work with me"]'),
 }));
 notes.landing = l;
 check(l.h1 === "cal corbin", "h1 is 'cal corbin' (" + l.h1 + ")");

@@ -38,6 +38,22 @@ describe('<Landing />', () => {
     expect(screen.getByTestId('cal-discord')).toBeInTheDocument();
   });
 
+  it('should name each social link and wrap page content in a main landmark', () => {
+    for (const name of [
+      'Email Cal',
+      'Cal on LinkedIn',
+      'Cal on GitHub',
+      'Cal on Discord',
+    ]) {
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
+
+    const main = screen.getByRole('main');
+    expect(within(main).getByTestId('bio-section')).toBeInTheDocument();
+    expect(within(main).getByTestId('talks-section')).toBeInTheDocument();
+    expect(within(main).getByTestId('projects-section')).toBeInTheDocument();
+  });
+
   it('should set the homepage title, description, and canonical url', () => {
     expect(document.title).toBe('Cal Corbin | Senior Software Engineer');
     expect(metaContent('meta[name="description"]')).toMatch(/Cal Corbin/);
@@ -64,9 +80,7 @@ describe('<Landing />', () => {
   });
 
   it('should describe Cal as a ProfilePage Person with social links', () => {
-    const script = document.querySelector(
-      'script[type="application/ld+json"]'
-    );
+    const script = document.querySelector('script[type="application/ld+json"]');
     const jsonLd = JSON.parse(script?.textContent ?? '{}') as unknown;
 
     expect(jsonLd).toMatchObject({

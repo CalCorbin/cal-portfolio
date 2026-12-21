@@ -7,7 +7,7 @@ export const GITHUB_URL = 'https://github.com/CalCorbin';
 export const PROFILE_TITLE = 'Cal Corbin | Senior Software Engineer';
 
 export const PROFILE_DESCRIPTION =
-  'Cal Corbin is a full-stack senior software engineer building web applications with React, JavaScript, Go, and Python. Play with his projects and get in touch.';
+  'Cal Corbin is a full-stack senior software engineer building web applications with TypeScript, React, Go, and Python, test-first with TDD. Play with his projects and get in touch.';
 
 export const PROFILE_IMAGE = `${SITE_URL}og.png`;
 

@@ -39,4 +39,4 @@ Each feature file has an H1, one paragraph of user-visible behavior, then four H
 | MineSweeper | `/minesweeper` | `minesweeper` | [minesweeper.md](minesweeper.md) |
 | HexClock | `/hexclock` | `hexclock` | [hexclock.md](hexclock.md) |
 
-Not mapped: `/spacexql` (no landing card; depends on a third-party SpaceX GraphQL endpoint), the Rite Order card's own link to riteorder.com, and external project cards (Dohyō Chat, Furbot, Star Trek Elevator, Cacti Corral, TDD) that leave the site. Cypress specs in `cypress/e2e/` cover those GitHub links.
+Not mapped: the Rite Order card's own link to riteorder.com, and external project cards (Dohyō Chat, Furbot, Star Trek Elevator, Cacti Corral, TDD) that leave the site. Cypress specs in `cypress/e2e/` cover those GitHub links.

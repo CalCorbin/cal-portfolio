@@ -26,7 +26,7 @@ Hosted on Firebase Hosting as a statically exported Next.js site. Every pull req
 
 - Landing page with project cards linking to each project.
 - Rite Order case study (`/rite-order`): the lead project, a real screenshot with numbered notes on architecture, auth, data model, deployment and testing.
-- Projects: Chicago Art Institute explorer (live Art Institute of Chicago API), CatChat, TicTacToe, Minesweeper, HexClock, SpaceXQL.
+- Projects: Chicago Art Institute explorer (live Art Institute of Chicago API), CatChat, TicTacToe, Minesweeper, HexClock.
 - Contact modal that submits via Formspree.
 - Static export only: no server runtime, and images are unoptimized globally.
 - Strict ESLint rules, including no code comments and file/function length caps.

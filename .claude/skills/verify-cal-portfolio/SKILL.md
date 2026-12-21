@@ -43,7 +43,7 @@ All journeys run in ego-browser task space `verify-cal-portfolio`, page `p1`. Th
 
 Driving rules learned on this app:
 - Wait for hydration before interacting: `ready(css)` in `_lib.js` waits for React props on the element. Before hydration, forms submit natively (Chicago Art goes to `/chicago-art?search=...`) and clicks do nothing. This race shows up on production, not on warm localhost.
-- Stable handles: `data-testid` (`landing-page`, `projects-section`, `card-image-<id>`, `card-overlay`, `card-case-study-<id>`, `rite-order-page`, `pin-<note id>`, `search-input`, `search-button`, `home-icon`, `chat-input`, `send-button`, `You-<n>`, `Cat-<n>`, `home-screen`, `match-screen`, `turn-display`, `cell-<r>-<c>`, `board-cell`, `time-display`), cards as `[data-testid="projects-section"] a[href="<route>"]`, and ARIA labels `Open contact form`, `Close contact form`, `Enter a search term`, `View the code for <title> on GitHub`.
+- Stable handles: `data-testid` (`landing-page`, `projects-section`, `card-image-<id>`, `card-overlay`, `card-case-study-<id>`, `rite-order-page`, `pin-<note id>`, `search-input`, `search-button`, `home-icon`, `chat-input`, `send-button`, `You-<n>`, `Cat-<n>`, `home-screen`, `match-screen`, `turn-display`, `cell-<r>-<c>`, `board-cell`, `time-display`), cards as `[data-testid="projects-section"] a[href="<route>"]`, and ARIA labels `work with me`, `Close contact form`, `Enter a search term`, `View the code for <title> on GitHub`.
 - No `waitForTimeout`; wait on a condition with `until(fn, arg, timeout)`.
 
 ## Evidence

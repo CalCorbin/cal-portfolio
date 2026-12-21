@@ -26,6 +26,19 @@ describe('<Talks/>', () => {
     );
   });
 
+  it('should show the venue and year for each talk', () => {
+    expect(screen.getByText('OKC WebDevs · 2024')).toBeInTheDocument();
+
+    const nextButton = screen.getByLabelText('Next video');
+    fireEvent.click(nextButton);
+    expect(screen.getByText('ThunderPlains · 2019')).toBeInTheDocument();
+
+    fireEvent.click(nextButton);
+    expect(
+      screen.getByText('FreeCodeCamp OKC / Techlahoma · 2020')
+    ).toBeInTheDocument();
+  });
+
   it('should navigate to the next video when next button is clicked', () => {
     const nextButton = screen.getByLabelText('Next video');
     fireEvent.click(nextButton);
