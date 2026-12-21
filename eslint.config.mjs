@@ -87,7 +87,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    files: ['src/**/*.{js,jsx,ts,tsx}', 'scripts/**/*.ts'],
     plugins: { local: localPlugin, 'import-x': importX },
     rules: {
       ...reactHooks.configs['recommended-latest'].rules,
@@ -157,7 +157,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    files: ['src/**/*.{js,jsx,ts,tsx}', 'scripts/**/*.ts'],
     ignores: ['**/*.test.{ts,tsx}', 'src/constants/**'],
     rules: {
       'max-lines': [

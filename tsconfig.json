@@ -21,6 +21,7 @@
   },
   "include": [
     "src/**/*",
+    "scripts/**/*",
     "declaration.d.ts"
   ],
   "exclude": [

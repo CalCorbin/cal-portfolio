@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "test:ci": "npm run lint && npm run test && cypress run",
     "bump": "npx npm-check-updates -u && npm install",
+    "images:cards": "node scripts/optimize-card-images.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
