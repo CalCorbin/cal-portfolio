@@ -13,16 +13,22 @@ const TALKS = [
     id: 'video1',
     videoId: 'Az6Glc63tp0',
     title: 'Test Driven Development with Cypress',
+    venue: 'OKC WebDevs',
+    year: 2024,
   },
   {
     id: 'video2',
     videoId: 'jg6-5EwdeZ0',
     title: 'Shipping Good Software Fast',
+    venue: 'ThunderPlains',
+    year: 2019,
   },
   {
     id: 'video3',
     videoId: 'wUD4sHZtIWE',
     title: 'Solve Problems, Not Syntax',
+    venue: 'FreeCodeCamp OKC / Techlahoma',
+    year: 2020,
   },
 ];
 
@@ -71,6 +77,9 @@ const Talks = () => {
             />
           </div>
           <h3 className={styles.videoTitle}>{currentVideo.title}</h3>
+          <p className={styles.videoVenue}>
+            {currentVideo.venue} · {currentVideo.year}
+          </p>
           <div className={styles.videoPagination}>
             {TALKS.map((talk, index) => (
               <button

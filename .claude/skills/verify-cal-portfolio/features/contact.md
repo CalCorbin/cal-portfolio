@@ -12,13 +12,13 @@ A sticky `🤝 work with me` button opens a modal with name, email and message f
 
 ## How to get to it (user POV)
 
-- Click `🤝 work with me` (aria-label `Open contact form`) on `/`.
+- Click `🤝 work with me` (aria-label `work with me`) on `/`.
 
 ## Driving it with ego-browser
 
 Preconditions: doctor passes. Nothing else; the journey stubs the network.
 
-- **Open.** Run `scripts/drive.sh contact [baseUrl]`. It clicks `button[aria-label='Open contact form']`; a `[role="dialog"][aria-modal="true"]` appears.
+- **Open.** Run `scripts/drive.sh contact [baseUrl]`. It clicks `button[aria-label='work with me']`; a `[role="dialog"][aria-modal="true"]` appears.
 - **Required fields.** Clicks Send with empty fields. `#contact-name`, `#contact-email`, `#contact-message` all match `:invalid` and the form stays.
 - **Submit (stubbed).** Fills the three fields, replaces `window.fetch` with a recorder that returns 200, clicks Send. The dialog shows `message sent`; `notes.stubbedRequests` holds exactly one `POST` to `formspree.io` with the typed fields. Proof: `after-submit.png`.
 - **Close.** Clicks `button[aria-label='Close contact form']`; the dialog is gone.

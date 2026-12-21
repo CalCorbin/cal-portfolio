@@ -75,9 +75,11 @@ const Landing = () => {
           </a>
         </div>
       </header>
-      <Bio />
-      <Talks />
-      <Projects />
+      <main className={styles.main}>
+        <Bio />
+        <Talks />
+        <Projects />
+      </main>
       <ContactModal />
     </div>
   );

@@ -2,7 +2,7 @@ import styles from './Bio.module.css';
 
 const STRENGTHS = [
   'untangling legacy code',
-  'writing tests people trust',
+  'test-driven code (TDD) people trust',
   'smoothing out the developer experience',
 ];
 
@@ -18,7 +18,7 @@ const Bio = () => (
       ))}
     </ul>
     <p className={styles.stack}>
-      A decade of building for the web, mostly in JavaScript, TypeScript, Go,
+      A decade of building for the web, mostly in TypeScript, JavaScript, Go,
       and Python.
     </p>
   </section>

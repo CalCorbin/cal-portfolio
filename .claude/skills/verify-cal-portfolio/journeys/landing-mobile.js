@@ -32,7 +32,7 @@ try {
     await page.evaluate(() => document.querySelector('[data-testid="projects-section"]').scrollIntoView());
     await shot("after-" + w + "-cards");
   }
-  await page.click('loc=css:button[aria-label="Open contact form"]');
+  await page.click('loc=css:button[aria-label="work with me"]');
   check(await until(() => !!document.querySelector("#contact-name")), "contact dialog opens on tap");
   const fonts = await page.evaluate(() => ["#contact-name", "#contact-email", "#contact-message"].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize)));
   notes.contactFontPx = fonts;

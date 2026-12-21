@@ -1,8 +1,8 @@
 // journey: contact. Opens the "work with me" modal, proves required-field validation,
 // submits with window.fetch stubbed so NOTHING reaches Formspree, then closes the modal.
 await page.goto(BASE + "/");
-check(await ready('button[aria-label="Open contact form"]'), "contact button rendered and hydrated");
-await page.click("loc=css:button[aria-label='Open contact form']");
+check(await ready('button[aria-label="work with me"]'), "contact button rendered and hydrated");
+await page.click("loc=css:button[aria-label='work with me']");
 check(await until(() => !!document.querySelector('[role="dialog"][aria-modal="true"]')), "dialog opened");
 await shot("before");
 await page.click("loc=css:[role='dialog'] button[type='submit']");
