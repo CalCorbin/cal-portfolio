@@ -1,17 +1,13 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# cal-portfolio
 
-## This is NOT the Next.js you know
+Cal Corbin's portfolio site, served at calcorbin.com.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Current state
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+- Next.js 16 on the App Router. Each route is a folder in `src/app` with a `page.tsx` that exports its `metadata`. The root layout is `src/app/layout.tsx`.
+- Every route prerenders static. The site is hosted on the free Firebase Spark plan, which cannot run Cloud Functions, so a dynamic route breaks the deploy. `images.unoptimized` stays on for the same reason.
+- Checks: `npx eslint .`, `npx tsc --noEmit`, `npm test`, and `npm run build`. CI also deploys a Firebase preview and runs Cypress against it.
 
-<!-- END:nextjs-agent-rules -->
+## Browser verification
 
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+Verify every UI change in a real browser with ego-lite, through the `ego-browser` CLI. Run `ego-browser skill` for its usage guide. To launch the site and drive its journeys, follow `.claude/skills/verify-cal-portfolio/SKILL.md`. Do not use other browser tools.
