@@ -40,7 +40,7 @@ notes.head = head;
 check(head.lang === "en", "<html lang> is en (" + head.lang + ")");
 check(/Cal Corbin/.test(head.title), "document title set (" + head.title + ")");
 check(!!head.description, "meta description set");
-check(head.canonical === "https://calcorbin.com/", "canonical is https://calcorbin.com/ (" + head.canonical + ")");
+check(head.canonical === "https://calcorbin.com", "canonical is https://calcorbin.com (" + head.canonical + ")");
 check(head.og.every(([, v]) => v), "og:title/description/image/url/type all set");
 check(head.twitter.every(([, v]) => v), "twitter:card/title/description/image all set");
 check(head.ogImage === "image/png", "og.png served by this base as image/png (" + head.ogImage + ")");
