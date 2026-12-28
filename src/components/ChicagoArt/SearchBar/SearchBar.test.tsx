@@ -4,7 +4,6 @@ import '@testing-library/jest-dom';
 import SearchBar, { SEARCH_RESULTS_PATH } from './SearchBar';
 
 const mockPush = jest.fn();
-let mockSearchParams = new URLSearchParams();
 
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
@@ -14,12 +13,7 @@ jest.mock('next/navigation', () => ({
     back: jest.fn(),
   }),
   usePathname: () => '/',
-  useSearchParams: () => mockSearchParams,
 }));
-
-beforeEach(() => {
-  mockSearchParams = new URLSearchParams();
-});
 
 describe('<SearchBar /> Input Behavior', () => {
   beforeEach(() => {
@@ -63,12 +57,11 @@ describe('<SearchBar /> Input Behavior', () => {
   });
 });
 
-describe('<SearchBar /> URL Parameter handling', () => {
+describe('<SearchBar /> query handling', () => {
   afterEach(() => jest.clearAllMocks());
 
   it('should show custom search path when provided', () => {
-    mockSearchParams = new URLSearchParams('?q=test+query');
-    render(<SearchBar searchPath="/hobbits/shire" />);
+    render(<SearchBar searchPath="/hobbits/shire" query="test query" />);
 
     const searchInput = screen.getByTestId('search-input');
     expect(searchInput).toHaveValue('test query');
@@ -79,9 +72,8 @@ describe('<SearchBar /> URL Parameter handling', () => {
     );
   });
 
-  it('should show search term from url in the input', () => {
-    mockSearchParams = new URLSearchParams('?q=test+query');
-    render(<SearchBar />);
+  it('should show the current query in the input', () => {
+    render(<SearchBar query="test query" />);
 
     const searchInput = screen.getByTestId('search-input');
     expect(searchInput).toHaveValue('test query');
@@ -92,16 +84,12 @@ describe('<SearchBar /> URL Parameter handling', () => {
     );
   });
 
-  it('should update search term when URL query parameter changes', () => {
-    mockSearchParams = new URLSearchParams('?q=initial+query');
-
-    const { rerender } = render(<SearchBar />);
+  it('should update search term when the query changes', () => {
+    const { rerender } = render(<SearchBar query="initial query" />);
 
     expect(screen.getByTestId('search-input')).toHaveValue('initial query');
 
-    mockSearchParams = new URLSearchParams('?q=updated+query');
-
-    rerender(<SearchBar />);
+    rerender(<SearchBar query="updated query" />);
     expect(screen.getByTestId('search-input')).toHaveValue('updated query');
   });
 

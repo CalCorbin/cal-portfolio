@@ -5,7 +5,7 @@ import Link from 'next/link';
 import SearchBar from '../SearchBar/SearchBar';
 import styles from './NavBar.module.css';
 
-const NavBar = () => {
+const NavBar = ({ query }: { query?: string }) => {
   return (
     <nav className={styles.navbar}>
       <Link href="/" className={styles.homeButton}>
@@ -15,7 +15,7 @@ const NavBar = () => {
           data-testid="home-icon"
         />
       </Link>
-      <SearchBar />
+      <SearchBar query={query} />
     </nav>
   );
 };

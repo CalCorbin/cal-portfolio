@@ -1,13 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 
-import App from './pages/_app';
-
-import type { AppProps } from 'next/app';
-
-jest.mock('./components/Firebase/firebase', () => ({
-  initializeAnalytics: () => Promise.resolve(null),
-}));
+import Providers from './Providers';
 
 const fetchPage = jest.fn((page: string) => Promise.resolve(`${page} data`));
 
@@ -19,20 +13,21 @@ const Page = ({ page }: { page: string }) => {
   return <p>{data ?? 'loading'}</p>;
 };
 
-const visit = (page: string) =>
-  ({ Component: Page, pageProps: { page } }) as AppProps;
+const visit = (page: string) => (
+  <Providers>
+    <Page page={page} />
+  </Providers>
+);
 
-const setup = () => render(<App {...visit('home')} />);
-
-describe('App', () => {
+describe('Providers', () => {
   it('serves a revisited page from cache instead of refetching', async () => {
-    const { rerender } = setup();
+    const { rerender } = render(visit('home'));
     await screen.findByText('home data');
 
-    rerender(<App {...visit('about')} />);
+    rerender(visit('about'));
     await screen.findByText('about data');
 
-    rerender(<App {...visit('home')} />);
+    rerender(visit('home'));
     screen.getByText('home data');
 
     expect(fetchPage.mock.calls).toEqual([['home'], ['about']]);

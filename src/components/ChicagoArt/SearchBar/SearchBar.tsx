@@ -1,6 +1,8 @@
+'use client';
+
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 import styles from './SearchBar.module.css';
 
@@ -9,8 +11,10 @@ import type { SubmitEvent } from 'react';
 
 export const SEARCH_RESULTS_PATH = '/chicago-art/search';
 
-const SearchBar = ({ searchPath = SEARCH_RESULTS_PATH }: SearchBarProps) => {
-  const searchParams = useSearchParams();
+const SearchBar = ({
+  searchPath = SEARCH_RESULTS_PATH,
+  query = '',
+}: SearchBarProps) => {
   const router = useRouter();
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -29,14 +33,14 @@ const SearchBar = ({ searchPath = SEARCH_RESULTS_PATH }: SearchBarProps) => {
     >
       <FontAwesomeIcon icon={faSearch} className={styles.searchIcon} />
       <input
-        key={searchParams.toString()}
+        key={query}
         id="search"
         type="text"
         data-testid="search-input"
         name="search"
         placeholder="Search artworks"
         aria-label="Enter a search term"
-        defaultValue={searchParams.get('q') ?? ''}
+        defaultValue={query}
       />
       <button
         type="submit"

@@ -1,17 +1,14 @@
+'use client';
+
 import { useRef, useState } from 'react';
 
 import Header from '../../components/Header/Header';
 import CATPHRASES from '../../constants/catPhrases';
-import PROJECTS from '../../constants/projects';
-import ROUTES from '../../constants/routes';
-import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './CatChat.module.css';
 import ChatForm from './ChatForm';
 import ChatMessages from './ChatMessages';
 
 import type { ChatAuthor, ChatMessage } from './types';
-
-const catChatData = PROJECTS.find((project) => project.link === ROUTES.CATCHAT);
 
 const CAT_REPLY_DELAY_MS = 2000;
 
@@ -39,14 +36,6 @@ const CatChat = () => {
 
   return (
     <div data-testid="cat-chat-page" className={styles['cat-chat-page']}>
-      {catChatData ? (
-        <MetaDataTags
-          title={catChatData.title}
-          description={catChatData.description}
-          image={catChatData.img}
-          url={`https://calcorbin.com${catChatData.link}`}
-        />
-      ) : null}
       <Header
         title="Cat Chat"
         repoLink="https://github.com/CalCorbin/cal-portfolio/blob/main/src/components/CatChat/CatChat.tsx"

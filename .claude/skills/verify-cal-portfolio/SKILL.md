@@ -5,7 +5,7 @@ description: Drive the cal-portfolio Next.js site (calcorbin.com) in a real brow
 
 # verify-cal-portfolio
 
-Surface: public web site, Next.js 16 pages router (`src/pages`), no auth, no database. Driver: `ego-browser` CLI (guide: `ego-browser skill`). `<skill-dir>` = this folder. Use absolute paths.
+Surface: public web site, Next.js 16 App Router (`src/app`), every route prerendered static, no auth, no database. Driver: `ego-browser` CLI (guide: `ego-browser skill`). `<skill-dir>` = this folder. Use absolute paths.
 
 Targets:
 - Local dev: `http://localhost:3000` (default).

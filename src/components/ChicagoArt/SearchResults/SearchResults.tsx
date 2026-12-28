@@ -1,3 +1,5 @@
+'use client';
+
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -36,7 +38,7 @@ const SearchResults = () => {
 
   return (
     <div data-testid="chicago-art">
-      <NavBar />
+      <NavBar query={query} />
       <FilterChips
         selectedFilters={selectedFilters}
         setSelectedFilters={changeFilters}

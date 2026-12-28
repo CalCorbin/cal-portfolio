@@ -229,4 +229,16 @@ describe('<SearchResults />', () => {
       'Painting',
     ]);
   });
+
+  it('should show the url search term in the search input', () => {
+    mockSearchParams.set('q', 'water lilies');
+    setup({
+      data: { data: mockedArt },
+      isLoading: false,
+      isFetching: false,
+      isError: false,
+    });
+
+    expect(screen.getByTestId('search-input')).toHaveValue('water lilies');
+  });
 });
