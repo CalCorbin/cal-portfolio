@@ -1,3 +1,5 @@
+'use client';
+
 import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 

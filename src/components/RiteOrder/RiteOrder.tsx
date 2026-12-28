@@ -1,13 +1,8 @@
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import {
-  RITE_ORDER_IMAGE,
-  RITE_ORDER_LEDE,
-  RITE_ORDER_URL,
-} from '../../constants/riteOrder';
+import { RITE_ORDER_LEDE, RITE_ORDER_URL } from '../../constants/riteOrder';
 import ROUTES from '../../constants/routes';
-import MetaDataTags from '../MetaDataTags/MetaDataTags';
 import styles from './RiteOrder.module.css';
 import Stage from './Stage';
 import WriteUp from './WriteUp';
@@ -21,12 +16,6 @@ const liveLink = (
 
 const RiteOrder = () => (
   <div data-testid="rite-order-page" className={styles.page}>
-    <MetaDataTags
-      title="Rite Order case study | Cal Corbin"
-      description={RITE_ORDER_LEDE}
-      image={`https://calcorbin.com${RITE_ORDER_IMAGE.src}`}
-      url={`https://calcorbin.com${ROUTES.RITEORDER}`}
-    />
     <nav className={styles.topNav}>
       <a className={styles.home} href={ROUTES.LANDING}>
         <FontAwesomeIcon icon={faArrowLeft} />

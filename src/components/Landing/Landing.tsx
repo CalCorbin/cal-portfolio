@@ -11,28 +11,12 @@ import ContactModal from '../../components/ContactModal/ContactModal';
 import Bio from '../../components/Landing/Bio/Bio';
 import Projects from '../../components/Landing/Projects/Projects';
 import Talks from '../../components/Landing/Talks/Talks';
-import {
-  GITHUB_URL,
-  LINKEDIN_URL,
-  PROFILE_DESCRIPTION,
-  PROFILE_IMAGE,
-  PROFILE_JSON_LD,
-  PROFILE_TITLE,
-  SITE_URL,
-} from '../../constants/profile';
-import MetaDataTags from '../MetaDataTags/MetaDataTags';
+import { GITHUB_URL, LINKEDIN_URL } from '../../constants/profile';
 import styles from './Landing.module.css';
 
 const Landing = () => {
   return (
     <div data-testid="landing-page" className={styles.landing}>
-      <MetaDataTags
-        title={PROFILE_TITLE}
-        description={PROFILE_DESCRIPTION}
-        image={PROFILE_IMAGE}
-        url={SITE_URL}
-        jsonLd={PROFILE_JSON_LD}
-      />
       <header data-testid="header-title" className={styles.header}>
         <h1>cal corbin</h1>
         <div data-testid="about-me" className={styles.jobTitle}>

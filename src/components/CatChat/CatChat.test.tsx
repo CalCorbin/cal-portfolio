@@ -9,13 +9,6 @@ import {
 import '@testing-library/jest-dom';
 import CatChat from './CatChat';
 
-import type { ReactNode } from 'react';
-
-jest.mock('next/head', () => ({
-  __esModule: true,
-  default: ({ children }: { children: ReactNode }) => children,
-}));
-
 describe('<CatChat/>', () => {
   beforeEach(() => {
     window.HTMLElement.prototype.scrollIntoView = jest.fn();
@@ -24,10 +17,6 @@ describe('<CatChat/>', () => {
   });
 
   afterEach(cleanup);
-
-  it('should title the page after the Cat Chat project', () => {
-    expect(document.title).toBe('Cat Chat');
-  });
 
   it('should render disabled send button', () => {
     expect(screen.getByTestId('send-button')).toBeDisabled();
