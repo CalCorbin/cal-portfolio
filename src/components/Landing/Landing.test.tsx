@@ -33,6 +33,20 @@ describe('<Landing />', () => {
     expect(email).toHaveAttribute('href', 'mailto:calcorbin@gmail.com');
   });
 
+  it('should link to the résumé page from the header', () => {
+    const header = screen.getByTestId('header-title');
+    expect(
+      within(header).getByRole('link', { name: /read my résumé/ })
+    ).toHaveAttribute('href', '/resume');
+  });
+
+  it('should give the projects section an anchor other pages can link to', () => {
+    expect(screen.getByTestId('projects-section')).toHaveAttribute(
+      'id',
+      'projects'
+    );
+  });
+
   it('should name each social link and wrap page content in a main landmark', () => {
     for (const name of [
       'Email Cal',

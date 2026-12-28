@@ -1,7 +1,7 @@
 ---
 version: 1
-slug: "src-pages-rite-order-tsx"
-primary_target: "src/pages/rite-order.tsx"
+slug: "src-app-rite-order-page-tsx"
+primary_target: "src/app/rite-order/page.tsx"
 related_targets: ["src/components/RiteOrder/RiteOrder.tsx","src/components/Card/Card.tsx"]
 ---
 

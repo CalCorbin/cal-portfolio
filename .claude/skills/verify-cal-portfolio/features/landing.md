@@ -5,7 +5,7 @@ The home page introduces Cal: name, job title, social links, bio, talks, and a g
 ## Sub-features
 
 - `landing-head` sets `<html lang="en">` (from `src/app/layout.tsx`), the title, meta description, canonical `https://calcorbin.com`, Open Graph and Twitter card tags with `/og.png`, and `ProfilePage` JSON-LD whose `Person` `sameAs` lists LinkedIn and GitHub.
-- `landing-header` shows `cal corbin` and the job title.
+- `landing-header` shows `cal corbin`, the job title, the email address, and a framed `read my résumé` link to `/resume` (see [resume.md](resume.md)).
 - `landing-socials` links email, LinkedIn, GitHub and Discord.
 - `landing-bio` shows the bio paragraph.
 - `landing-cards` lists one card per project with title, image and link, each in an `article`. Rite Order leads, with a `read the case study` link under it (see [rite-order.md](rite-order.md)).
