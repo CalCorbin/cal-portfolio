@@ -32,6 +32,7 @@ Each feature file has an H1, one paragraph of user-visible behavior, then four H
 | --- | --- | --- | --- |
 | Landing page | `/` | `landing`, `landing-mobile` | [landing.md](landing.md) |
 | Rite Order case study | `/` (lead card), `/rite-order` | `landing`, `rite-order` | [rite-order.md](rite-order.md) |
+| Résumé | `/` (header link), `/resume` | `resume` | [resume.md](resume.md) |
 | Contact form | `/` (sticky button) | `contact` | [contact.md](contact.md) |
 | Chicago Art Institute Explorer | `/chicago-art`, `/chicago-art/search?q=` | `chicago-art` | [chicago-art.md](chicago-art.md) |
 | Cat Chat | `/catchat` | `cat-chat` | [cat-chat.md](cat-chat.md) |

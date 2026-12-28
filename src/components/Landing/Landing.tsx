@@ -3,7 +3,7 @@ import {
   faLinkedin,
   faDiscord,
 } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
@@ -12,6 +12,7 @@ import Bio from '../../components/Landing/Bio/Bio';
 import Projects from '../../components/Landing/Projects/Projects';
 import Talks from '../../components/Landing/Talks/Talks';
 import { GITHUB_URL, LINKEDIN_URL } from '../../constants/profile';
+import ROUTES from '../../constants/routes';
 import styles from './Landing.module.css';
 
 const Landing = () => {
@@ -64,6 +65,14 @@ const Landing = () => {
           href="mailto:calcorbin@gmail.com"
         >
           calcorbin@gmail.com
+        </a>
+        <a
+          data-testid="resume-link"
+          className={styles.resume}
+          href={ROUTES.RESUME}
+        >
+          read my résumé
+          <FontAwesomeIcon icon={faArrowRight} />
         </a>
       </header>
       <main className={styles.main}>

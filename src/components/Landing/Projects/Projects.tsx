@@ -3,7 +3,7 @@ import Card from '../../Card/Card';
 import styles from './Projects.module.css';
 
 const Projects = () => (
-  <div data-testid="projects-section" className={styles.projects}>
+  <div id="projects" data-testid="projects-section" className={styles.projects}>
     {PROJECT_GROUPS.map((group) => (
       <section
         key={group.kind}

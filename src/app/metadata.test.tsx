@@ -5,6 +5,7 @@ import { metadata as chicagoArt } from './chicago-art/page';
 import { metadata as hexClock } from './hexclock/page';
 import { metadata as mineSweeper } from './minesweeper/page';
 import LandingPage, { metadata as landing } from './page';
+import ResumePage, { metadata as resume } from './resume/page';
 import RiteOrderPage, { metadata as riteOrder } from './rite-order/page';
 import { metadata as ticTacToe } from './tictactoe/page';
 
@@ -17,6 +18,7 @@ describe('page metadata', () => {
     ['/chicago-art', chicagoArt, 'Chicago Art Institute Explorer'],
     ['/hexclock', hexClock, 'HexClock | Cal Corbin'],
     ['/minesweeper', mineSweeper, 'Mine Sweeper | Cal Corbin'],
+    ['/resume', resume, 'Résumé | Cal Corbin'],
     ['/rite-order', riteOrder, 'Rite Order case study | Cal Corbin'],
     ['/tictactoe', ticTacToe, 'Tic Tac Toe | Cal Corbin'],
   ])('%s is titled', (_route, metadata, title) => {
@@ -74,6 +76,21 @@ describe('page metadata', () => {
       description: riteOrder.description,
       image: 'https://calcorbin.com/rite-order-seating-chart.jpg',
       url: 'https://calcorbin.com/rite-order',
+    });
+  });
+
+  it('gives the résumé a canonical url, share cards, and a WebPage', () => {
+    expect(resume).toMatchObject({
+      alternates: { canonical: 'https://calcorbin.com/resume' },
+      openGraph: { url: 'https://calcorbin.com/resume' },
+      robots: { index: true, follow: true },
+    });
+    render(<ResumePage />);
+    const script = document.querySelector('script[type="application/ld+json"]');
+    expect(JSON.parse(script?.textContent ?? '{}')).toMatchObject({
+      '@type': 'WebPage',
+      name: 'Résumé | Cal Corbin',
+      url: 'https://calcorbin.com/resume',
     });
   });
 });
