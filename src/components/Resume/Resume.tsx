@@ -1,14 +1,9 @@
-import { faArrowLeft, faDownload } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-
 import { GITHUB_URL, LINKEDIN_URL } from '../../constants/profile';
-import {
-  RESUME_LOCATION,
-  RESUME_PDF,
-  RESUME_SUMMARY,
-} from '../../constants/resume';
+import { RESUME_LOCATION, RESUME_SUMMARY } from '../../constants/resume';
 import ROUTES from '../../constants/routes';
+import ArrowLink from './ArrowLink';
 import Background from './Background';
+import DownloadLink from './DownloadLink';
 import Experience from './Experience';
 import styles from './Resume.module.css';
 
@@ -18,25 +13,11 @@ const CONTACTS = [
   { label: 'linkedin.com/in/calcorbin', href: LINKEDIN_URL },
 ];
 
-const download = (
-  <a className={styles.download} href={RESUME_PDF} download>
-    <FontAwesomeIcon icon={faDownload} />
-    download pdf
-  </a>
-);
-
-const backHome = (label: string, href: string) => (
-  <a className={styles.home} href={href}>
-    <FontAwesomeIcon icon={faArrowLeft} />
-    {label}
-  </a>
-);
-
 const Resume = () => (
   <div data-testid="resume-page" className={styles.page}>
     <nav aria-label="résumé" className={styles.bar}>
-      {backHome('cal corbin', ROUTES.LANDING)}
-      {download}
+      <ArrowLink href={ROUTES.LANDING}>cal corbin</ArrowLink>
+      <DownloadLink />
     </nav>
     <main className={styles.sheet}>
       <header className={styles.header}>
@@ -58,8 +39,10 @@ const Resume = () => (
       <Background />
     </main>
     <footer className={styles.close}>
-      {download}
-      {backHome('see the projects', `${ROUTES.LANDING}#projects`)}
+      <DownloadLink />
+      <ArrowLink href={`${ROUTES.LANDING}#projects`}>
+        see the projects
+      </ArrowLink>
     </footer>
   </div>
 );
