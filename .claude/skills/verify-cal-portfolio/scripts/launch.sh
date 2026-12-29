@@ -25,7 +25,7 @@ if [ -n "$pid" ]; then
   echo "FAIL port $PORT owned by pid $pid in $cwd; pick another port" >&2; exit 1
 fi
 
-[ -d "$REPO/node_modules" ] || (cd "$REPO" && npm install)
+[ -d "$REPO/node_modules" ] || (cd "$REPO" && npm ci)
 cd "$REPO"
 nohup npm run dev -- -p "$PORT" >"$RUN/dev-$PORT.log" 2>&1 &
 echo $! >"$RUN/dev-$PORT.pid"

@@ -19,9 +19,9 @@ Targets:
 ```
 
 - Reuses a `next dev` already serving this checkout on any port and prints `REUSE <url>`. Drive that URL. Next 16 allows only one `next dev` per checkout ("Another next dev server is already running"), so two side-by-side local instances are impossible. Never kill the user's server to start yours.
-- Otherwise installs deps if `node_modules` is missing, starts `npm run dev -- -p <port>` in the background (pid in `<skill-dir>/.run/dev-<port>.pid`, log in `.run/dev-<port>.log`) and waits up to 90 s.
+- Otherwise installs deps with `npm ci` if `node_modules` is missing, starts `npm run dev -- -p <port>` in the background (pid in `<skill-dir>/.run/dev-<port>.pid`, log in `.run/dev-<port>.log`) and waits up to 90 s.
 - Ready = `READY ...`: the landing HTML contains `cal corbin`. No migrations, seed data or env vars exist; Firebase config is hard-coded.
-- A crash such as `Cannot read properties of null (reading 'matches')` during `npm install` is an npm arborist bug. Report it; do not delete the lockfile without asking.
+- A crash such as `Cannot read properties of null (reading 'matches')` during `npm ci` is an npm arborist bug. Report it; do not delete the lockfile without asking.
 
 ## Doctor (read-only, run first)
 
