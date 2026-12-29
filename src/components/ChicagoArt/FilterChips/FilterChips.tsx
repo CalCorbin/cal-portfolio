@@ -14,7 +14,7 @@ const FilterChips = ({
 
   return (
     <div className={styles.chipContainer} data-testid="filter-chips">
-      {filterOptions.map((filter: string) => {
+      {filterOptions.map((filter) => {
         return (
           <Chip
             key={filter}
