@@ -3,7 +3,7 @@
 - Create linked list visualizer
 - Create hover state for cards that shows a description of the project
 - Create a new page for the blog
-- Create automated package versioning that informs me of errors
+- Keep dependencies current through Dependabot PRs against the committed `package-lock.json`
 - Create a websocket project that allows users to draw together
 - Add 'no .only' rule to eslint
 - Convert project to Docker

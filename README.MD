@@ -13,9 +13,11 @@ This repo hosts the code for my personal developer site. This is always a consta
 
 1. Clone repo.
 2. Install firebase tools `npm install -g firebase-tools`
-3. Run `npm install` in root project directory.
+3. Run `npm ci` in the root project directory. This installs the versions pinned in `package-lock.json`. Use `npm install` only when you intentionally change dependencies and need to update the lockfile.
 4. Run `npm run dev`.
 5. If everything went well, you should be able to open `http://localhost:3000` in your browser and see the site.
+
+CI installs with `npm ci` from the committed lockfile. Dependency updates land through Dependabot pull requests.
 
 ## 🔄 Pull Requests
 
