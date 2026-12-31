@@ -11,7 +11,7 @@ describe('Star Trek Elevator', () => {
       },
     },
     () => {
-      // Open the Star Trek Elevator page
+      cy.stubGithubReadme('elevatorGame');
       cy.contains('a', 'Star Trek Elevator').click();
       cy.assertGithubReadmeLoaded('elevatorGame');
     }
