@@ -120,7 +120,7 @@ jobs:
       # [Step 10] On any failure, upload Cypress screenshots for debugging.
       # They are kept for one day.
       - name: "📸/  Upload Cypress Screenshots on Failure"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: cypress-screenshots
