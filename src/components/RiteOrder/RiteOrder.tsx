@@ -1,18 +1,12 @@
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { RITE_ORDER_LEDE, RITE_ORDER_URL } from '../../constants/riteOrder';
+import { RITE_ORDER_LEDE } from '../../constants/riteOrder';
 import ROUTES from '../../constants/routes';
+import LiveLink from './LiveLink';
 import styles from './RiteOrder.module.css';
 import Stage from './Stage';
 import WriteUp from './WriteUp';
-
-const liveLink = (
-  <a className={styles.live} href={RITE_ORDER_URL}>
-    open riteorder.com
-    <FontAwesomeIcon icon={faArrowRight} />
-  </a>
-);
 
 const RiteOrder = () => (
   <div data-testid="rite-order-page" className={styles.page}>
@@ -25,12 +19,12 @@ const RiteOrder = () => (
     <header className={styles.header}>
       <h1>rite order</h1>
       <p className={styles.lede}>{RITE_ORDER_LEDE}</p>
-      {liveLink}
+      <LiveLink />
     </header>
     <Stage />
     <WriteUp />
     <footer className={styles.close}>
-      {liveLink}
+      <LiveLink />
       <a className={styles.home} href={ROUTES.LANDING}>
         back to all projects
       </a>

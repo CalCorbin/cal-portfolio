@@ -39,6 +39,9 @@ const localPlugin = {
 const effectHookPattern = '/^use(Layout)?Effect$/';
 const effectBanMessage =
   'No effects. Derive state during render, handle it in an event handler, or fetch with React Query.';
+const hiddenComponentMessage =
+  'Extract this JSX into its own component file instead of storing it in a variable (see #740).';
+const jsx = ':matches(JSXElement, JSXFragment)';
 
 export default defineConfig([
   globalIgnores([
@@ -152,6 +155,26 @@ export default defineConfig([
         {
           selector: `MemberExpression[object.name='React'][property.name=${effectHookPattern}]`,
           message: effectBanMessage,
+        },
+        {
+          selector: `Program > VariableDeclaration > VariableDeclarator > ${jsx}`,
+          message: hiddenComponentMessage,
+        },
+        {
+          selector: `Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ${jsx}`,
+          message: hiddenComponentMessage,
+        },
+        {
+          selector: `VariableDeclarator[id.name=/^[a-z]/] > ArrowFunctionExpression > ${jsx}`,
+          message: hiddenComponentMessage,
+        },
+        {
+          selector: `VariableDeclarator[id.name=/^[a-z]/] > ArrowFunctionExpression > BlockStatement > ReturnStatement > ${jsx}`,
+          message: hiddenComponentMessage,
+        },
+        {
+          selector: `FunctionDeclaration[id.name=/^[a-z]/] > BlockStatement > ReturnStatement > ${jsx}`,
+          message: hiddenComponentMessage,
         },
       ],
     },
