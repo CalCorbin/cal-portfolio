@@ -1,12 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 
 import API_URLS from '../constants/apiUrls';
+import { parseArtworkList, parseCollectionResponse } from './articJson';
 import fetchJson from './fetchJson';
 
-import type {
-  ArtworkResponse,
-  CollectionResponse,
-} from '../components/ChicagoArt/types/ArticApi';
 import type { SearchParamQuery } from '../components/ChicagoArt/types/SearchParamQuery';
 
 const useArtworkSearch = (
@@ -45,9 +42,10 @@ const useArtworkSearch = (
 
       searchUrl.searchParams.set('params', JSON.stringify(params));
 
-      const { data: collectionData, pagination } = (await fetchJson(
-        searchUrl.toString()
-      )) as CollectionResponse;
+      const { data: collectionData, pagination } = await fetchJson(
+        searchUrl.toString(),
+        parseCollectionResponse
+      );
 
       if (!collectionData.length) return { data: [], pagination };
 
@@ -59,9 +57,7 @@ const useArtworkSearch = (
         'fields',
         'id,title,image_id,artist_title,thumbnail,artist_id,artwork_type_title'
       );
-      const { data } = (await fetchJson(
-        artworkUrl.toString()
-      )) as ArtworkResponse;
+      const data = await fetchJson(artworkUrl.toString(), parseArtworkList);
 
       return { data, pagination };
     },
