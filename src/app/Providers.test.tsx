@@ -13,21 +13,27 @@ const Page = ({ page }: { page: string }) => {
   return <p>{data ?? 'loading'}</p>;
 };
 
-const visit = (page: string) => (
-  <Providers>
-    <Page page={page} />
-  </Providers>
-);
-
 describe('Providers', () => {
   it('serves a revisited page from cache instead of refetching', async () => {
-    const { rerender } = render(visit('home'));
+    const { rerender } = render(
+      <Providers>
+        <Page page="home" />
+      </Providers>
+    );
     await screen.findByText('home data');
 
-    rerender(visit('about'));
+    rerender(
+      <Providers>
+        <Page page="about" />
+      </Providers>
+    );
     await screen.findByText('about data');
 
-    rerender(visit('home'));
+    rerender(
+      <Providers>
+        <Page page="home" />
+      </Providers>
+    );
     screen.getByText('home data');
 
     expect(fetchPage.mock.calls).toEqual([['home'], ['about']]);
