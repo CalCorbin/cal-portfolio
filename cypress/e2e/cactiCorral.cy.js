@@ -11,10 +11,8 @@ describe('Cacti Corral', () => {
       },
     },
     () => {
-      // Open the Cacti Corral page
+      cy.stubGithubReadme('cacti-corral');
       cy.contains('a', 'Cacti Corral').click();
-
-      // Verify the Cacti Corral github code example loads
       cy.assertGithubReadmeLoaded('cacti-corral');
     }
   );
