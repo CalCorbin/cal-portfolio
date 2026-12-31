@@ -70,12 +70,14 @@ describe('useArtworkSearch hook', () => {
 
     expect(fetch).toHaveBeenNthCalledWith(
       1,
-      'https://api.artic.edu/api/v1/artworks/search?params=%7B%22q%22%3A%22monet%22%2C%22fields%22%3A%5B%22id%22%5D%2C%22limit%22%3A12%2C%22page%22%3A1%7D'
+      'https://api.artic.edu/api/v1/artworks/search?params=%7B%22q%22%3A%22monet%22%2C%22fields%22%3A%5B%22id%22%5D%2C%22limit%22%3A12%2C%22page%22%3A1%7D',
+      { referrerPolicy: 'no-referrer' }
     );
 
     expect(fetch).toHaveBeenNthCalledWith(
       2,
-      'https://api.artic.edu/api/v1/artworks?ids=122232%2C2344%2C20392%2C154136%2C86421%2C8585%2C74065%2C182567%2C12380%2C23468%2C186425%2C9512&fields=id%2Ctitle%2Cimage_id%2Cartist_title%2Cthumbnail%2Cartist_id%2Cartwork_type_title'
+      'https://api.artic.edu/api/v1/artworks?ids=122232%2C2344%2C20392%2C154136%2C86421%2C8585%2C74065%2C182567%2C12380%2C23468%2C186425%2C9512&fields=id%2Ctitle%2Cimage_id%2Cartist_title%2Cthumbnail%2Cartist_id%2Cartwork_type_title',
+      { referrerPolicy: 'no-referrer' }
     );
   });
 
@@ -113,12 +115,14 @@ describe('useArtworkSearch hook', () => {
 
     expect(fetch).toHaveBeenNthCalledWith(
       1,
-      'https://api.artic.edu/api/v1/artworks/search?params=%7B%22q%22%3A%22thunder%22%2C%22fields%22%3A%5B%22id%22%5D%2C%22limit%22%3A12%2C%22page%22%3A1%2C%22query%22%3A%7B%22bool%22%3A%7B%22should%22%3A%5B%7B%22match%22%3A%7B%22artwork_type_title%22%3A%22Print%22%7D%7D%2C%7B%22match%22%3A%7B%22artwork_type_title%22%3A%22Costume+and+Accessories%22%7D%7D%5D%2C%22minimum_should_match%22%3A1%7D%7D%7D'
+      'https://api.artic.edu/api/v1/artworks/search?params=%7B%22q%22%3A%22thunder%22%2C%22fields%22%3A%5B%22id%22%5D%2C%22limit%22%3A12%2C%22page%22%3A1%2C%22query%22%3A%7B%22bool%22%3A%7B%22should%22%3A%5B%7B%22match%22%3A%7B%22artwork_type_title%22%3A%22Print%22%7D%7D%2C%7B%22match%22%3A%7B%22artwork_type_title%22%3A%22Costume+and+Accessories%22%7D%7D%5D%2C%22minimum_should_match%22%3A1%7D%7D%7D',
+      { referrerPolicy: 'no-referrer' }
     );
 
     expect(fetch).toHaveBeenNthCalledWith(
       2,
-      'https://api.artic.edu/api/v1/artworks?ids=122232%2C2344%2C20392%2C154136%2C86421%2C8585%2C74065%2C182567%2C12380%2C23468%2C186425%2C9512&fields=id%2Ctitle%2Cimage_id%2Cartist_title%2Cthumbnail%2Cartist_id%2Cartwork_type_title'
+      'https://api.artic.edu/api/v1/artworks?ids=122232%2C2344%2C20392%2C154136%2C86421%2C8585%2C74065%2C182567%2C12380%2C23468%2C186425%2C9512&fields=id%2Ctitle%2Cimage_id%2Cartist_title%2Cthumbnail%2Cartist_id%2Cartwork_type_title',
+      { referrerPolicy: 'no-referrer' }
     );
   });
 

@@ -3,12 +3,22 @@ name: "👀 Pull Request Checks"
 
 on: pull_request
 
+# Firebase preview deploy comments on the PR and creates a check run, so the
+# token needs checks and pull-request write access in addition to reading code.
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
 # --------------------------------------------------------------------------------
 # [Workflow Notes]:
 #     - Runs on every pull request. Gates the merge: lint, unit tests, a build,
 #       a Firebase preview deploy, and Cypress e2e tests against that preview.
 #     - Fork PRs skip the job. Forks cannot read the Firebase service account
 #       secret, so the preview deploy would fail.
+#     - Dependabot PRs also cannot read that secret, and their GITHUB_TOKEN is
+#       read-only. Those runs skip the preview deploy and run Cypress against a
+#       local production server instead.
 #     - The preview deploy goes to a temporary Firebase Hosting channel, never
 #       to production. firebase-hosting-merge.yml ships to production after merge.
 #     - FIREBASE_CLI_EXPERIMENTS=webframeworks lets the Firebase CLI build and
@@ -26,7 +36,7 @@ jobs:
     steps:
       # [Step 1] Check out the PR's source code
       - name: "🛒/  Checkout Repository"
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       # [Step 2] Set up Node.js and restore the npm cache keyed on the lockfile
       - name: "🟢/  Setup Node.js"
@@ -60,8 +70,11 @@ jobs:
 
       # [Step 8] Deploy to a Firebase Hosting preview channel. The action
       # comments the preview URL on the PR and exposes it as details_url.
+      # Dependabot cannot read the Firebase secret, so this step is skipped
+      # for those PRs.
       - name: "🔥/  Deploy Preview to Firebase Hosting"
         id: deploy
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -73,9 +86,36 @@ jobs:
       # [Step 9] Run the Cypress e2e tests against the preview URL from
       # Step 8, so they exercise the deployed app, not a local server
       - name: "🌐/  Run E2E Tests Against Preview"
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]'
         run:
           echo '🚀[Preview URL](${{ steps.deploy.outputs.details_url }})' |
           CYPRESS_BASE_URL=${{ steps.deploy.outputs.details_url }} npm run test:e2e
+
+      # [Step 8b] Dependabot PRs cannot deploy a preview. Serve the build
+      # that already ran in Step 6 with next start (this app does not set
+      # output: 'export'). localhost is required: it is a secure context,
+      # so GitHub pages in the Cypress specs can call crypto.randomUUID.
+      - name: "🖥/  Start Local Production Server"
+        if: github.actor == 'dependabot[bot]' || github.event.pull_request.user.login == 'dependabot[bot]'
+        run: |
+          npm run start -- -p 3000 > /tmp/next-start.log 2>&1 &
+          echo $! > /tmp/next-start.pid
+          for i in $(seq 1 60); do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:3000; then
+              echo "Local production server is ready at http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Local production server failed to start"
+          cat /tmp/next-start.log
+          exit 1
+
+      # [Step 9b] Run the same Cypress suite against the local production
+      # server when there is no Firebase preview URL.
+      - name: "🌐/  Run E2E Tests Against Local Server"
+        if: github.actor == 'dependabot[bot]' || github.event.pull_request.user.login == 'dependabot[bot]'
+        run: CYPRESS_BASE_URL=http://localhost:3000 npm run test:e2e
 
       # [Step 10] On any failure, upload Cypress screenshots for debugging.
       # They are kept for one day.
