@@ -3,7 +3,6 @@ const ROUTES = {
   RESUME: '/resume',
   CATCHAT: '/catchat',
   HEXCLOCK: '/hexclock',
-  MAGICNUMBER: '/magicnumber',
   CHICAGOART: '/chicago-art',
   TICTACTOE: '/tictactoe',
   MINESWEEPER: '/minesweeper',
