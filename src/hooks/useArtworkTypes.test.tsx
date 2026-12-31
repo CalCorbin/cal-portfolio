@@ -62,7 +62,8 @@ describe('useArtworkTypes hook', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch).toHaveBeenNthCalledWith(
       1,
-      'https://api.artic.edu/api/v1/artwork-types?fields=title'
+      'https://api.artic.edu/api/v1/artwork-types?fields=title',
+      { referrerPolicy: 'no-referrer' }
     );
   });
 });
