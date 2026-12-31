@@ -1,14 +1,16 @@
 .cardSlot {
   display: flex;
   flex-direction: column;
-  border-right: solid black .8rem;
-  border-bottom: solid black .8rem;
-  border-top: solid black .2rem;
-  border-left: solid black .2rem;
+  border-right: solid black 0.8rem;
+  border-bottom: solid black 0.8rem;
+  border-top: solid black 0.2rem;
+  border-left: solid black 0.2rem;
   box-sizing: border-box;
   width: 100%;
   min-height: 22rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 @media (hover: hover) {
@@ -27,7 +29,7 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  padding: .5rem .5rem 1.25rem;
+  padding: 0.5rem 0.5rem 1.25rem;
   text-decoration: none;
   color: black;
 }
@@ -36,16 +38,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .75rem;
+  gap: 0.75rem;
   min-height: 2.75rem;
   margin: 0 1.25rem 1rem;
-  padding-top: .5rem;
-  border-top: .1rem solid black;
+  padding-top: 0.5rem;
+  border-top: 0.1rem solid black;
   color: black;
   font-size: 1rem;
-  letter-spacing: .15rem;
+  letter-spacing: 0.15rem;
   text-decoration: underline;
-  text-underline-offset: .3rem;
+  text-underline-offset: 0.3rem;
   transition: color 0.2s ease;
 }
 
@@ -59,21 +61,21 @@
   }
 
   .caseStudy:hover svg {
-    transform: translateX(.25rem);
+    transform: translateX(0.25rem);
   }
 }
 
 .caseStudy:focus-visible,
 .simpleCard:focus-visible {
-  outline: .2rem solid #1e90ff;
-  outline-offset: .25rem;
+  outline: 0.2rem solid #1e90ff;
+  outline-offset: 0.25rem;
 }
 
 .imageWrapper {
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: .75rem;
+  padding: 0.75rem;
   box-sizing: border-box;
 }
 
@@ -86,18 +88,18 @@
 }
 
 .overlay {
-/*dimensions*/
+  /*dimensions*/
   position: absolute;
-  inset: .75rem;
+  inset: 0.75rem;
 
-/*text*/
+  /*text*/
   background-color: #1a2a3a;
   color: #ffffff;
   display: flex;
   align-items: center;
   font-size: 1rem;
 
-/*effects*/
+  /*effects*/
   opacity: 0;
   visibility: hidden;
   transform: translateX(100%);
@@ -119,7 +121,7 @@
 
   .imageWrapper img {
     box-sizing: border-box;
-    padding: .75rem;
+    padding: 0.75rem;
   }
 
   .overlay {
@@ -130,9 +132,9 @@
     transform: none;
     background: none;
     color: #333;
-    font-size: .875rem;
+    font-size: 0.875rem;
     line-height: 1.5;
-    letter-spacing: .05rem;
-    padding: .5rem 1rem 0;
+    letter-spacing: 0.05rem;
+    padding: 0.5rem 1rem 0;
   }
 }

@@ -1,21 +1,21 @@
 .resultContainer {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    justify-content: center;
-    align-items: center;
-    justify-items: center;
-    width: 70%;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  width: 70%;
+  margin: 0 auto;
 }
 
 @media (max-width: 768px) {
-    .resultContainer {
-        grid-template-columns: 1fr;
-    }
+  .resultContainer {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {
-    .resultContainer {
-        grid-template-columns: 1fr;
-    }
+  .resultContainer {
+    grid-template-columns: 1fr;
+  }
 }

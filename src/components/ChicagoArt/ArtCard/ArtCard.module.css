@@ -1,85 +1,87 @@
 .art {
-    margin: 1rem;
-    width:  20rem;
-    height: 20rem;
-    position: relative;
-    border-radius: 3%;
+  margin: 1rem;
+  width: 20rem;
+  height: 20rem;
+  position: relative;
+  border-radius: 3%;
 }
 
 .art a {
-    text-decoration: none;
-    color: inherit;
+  text-decoration: none;
+  color: inherit;
 }
 
 .art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 3%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3%;
 }
 
 .art:hover {
-    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.5);
 }
 
 .artOverlay {
-    display: none;
+  display: none;
 }
 
 .art:hover .artOverlay {
-    display: block;
-    position: absolute;
-    width: 100.5%;
-    height: 25%;
-    background: linear-gradient(transparent, black);
-    bottom: 0;
-    padding-bottom: 1rem;
-    border-radius: 4%;
+  display: block;
+  position: absolute;
+  width: 100.5%;
+  height: 25%;
+  background: linear-gradient(transparent, black);
+  bottom: 0;
+  padding-bottom: 1rem;
+  border-radius: 4%;
 }
 
 .artTitle {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.95);
-    margin: 1.25rem 1.25rem 0.25rem 1.25rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease;
-    transform-origin: left bottom;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 1.25rem 1.25rem 0.25rem 1.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+  transform-origin: left bottom;
 }
 
 .art:hover .artTitle {
-    transform: translateY(-0.15rem);
+  transform: translateY(-0.15rem);
 }
 
 .artist {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    margin: 0.25rem 1.25rem 1.25rem 1.25rem;
-    text-decoration: none;
-    opacity: 0;
-    transform: translateY(0.5rem);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0.25rem 1.25rem 1.25rem 1.25rem;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .art:hover .artist {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .noImageContainer {
-    height: 20rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f0f0f0;
-    border-radius: 0.5rem;
-    color: #666;
-    font-weight: bold;
-    font-size: 1.2rem;
+  height: 20rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border-radius: 0.5rem;
+  color: #666;
+  font-weight: bold;
+  font-size: 1.2rem;
 }

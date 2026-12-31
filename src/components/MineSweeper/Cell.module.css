@@ -1,17 +1,17 @@
 .mine-cell {
-    width: 4rem;
-    height: 4rem;
-    border-radius: .2rem;
-    font-size: 2rem;
-    border: 1px solid #000;
-    cursor: pointer;
-    background-color: #ababab;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.2rem;
+  font-size: 2rem;
+  border: 1px solid #000;
+  cursor: pointer;
+  background-color: #ababab;
 }
 
 .mine-cell:disabled {
-    color: black;
+  color: black;
 }
 
 .revealed {
-    background-color: #ffffff;
+  background-color: #ffffff;
 }
