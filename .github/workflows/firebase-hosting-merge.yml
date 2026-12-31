@@ -10,7 +10,7 @@ on:
 #     - Runs after every merge to main. Builds the site and ships it to the live
 #       Firebase Hosting channel, which serves production.
 #     - No lint or tests here. firebase-hosting-pull-request.yml gates every PR
-#       with lint, typecheck, unit tests, a build, and e2e tests before merge.
+#       with a format check, lint, typecheck, unit tests, a build, and e2e tests before merge.
 #       Same-repo PRs also get a Firebase preview; Dependabot and fork PRs run
 #       e2e against a local production build.
 #     - FIREBASE_CLI_EXPERIMENTS=webframeworks lets the Firebase CLI build and
