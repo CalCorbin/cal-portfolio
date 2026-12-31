@@ -6,11 +6,16 @@ import HexClock from './HexClock';
 
 const colorApiResponse = (name: string) =>
   ({
+    ok: true,
+    status: 200,
     json: () => Promise.resolve({ name: { value: name } }),
   }) as Response;
 
 const colorApiUrl = (hex: string) =>
   `https://www.thecolorapi.com/id?hex=${hex}`;
+
+const colorApiRequest = (hex: string) =>
+  [colorApiUrl(hex), { referrerPolicy: 'no-referrer' }] as const;
 
 let fetchMock: jest.Mock<ReturnType<typeof fetch>, Parameters<typeof fetch>>;
 
@@ -97,7 +102,7 @@ describe('Color for the displayed time', () => {
         screen.getByText('Current color: first color')
       ).toBeInTheDocument();
     });
-    expect(fetchMock.mock.calls).toEqual([[colorApiUrl('070101')]]);
+    expect(fetchMock.mock.calls).toEqual([colorApiRequest('070101')]);
   });
 
   it('should follow the hex when the next second ticks', async () => {
@@ -123,8 +128,56 @@ describe('Color for the displayed time', () => {
       ).toBeInTheDocument();
     });
     expect(fetchMock.mock.calls).toEqual([
-      [colorApiUrl('070101')],
-      [colorApiUrl('070102')],
+      colorApiRequest('070101'),
+      colorApiRequest('070102'),
     ]);
+  });
+});
+
+describe('Color API failures', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date(2022, 2, 25, 7, 1, 1));
+  });
+
+  it('shows n/a when the color API returns a non-OK response', async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: () => Promise.resolve({ name: { value: 'server error' } }),
+    } as Response);
+
+    setup();
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalled();
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(
+      screen.getByRole('heading', { name: 'Current color: n/a' })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/server error/)).not.toBeInTheDocument();
+  });
+
+  it('shows n/a when the color API returns a malformed payload', async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: () => Promise.resolve({ name: { value: 12 } }),
+    } as Response);
+
+    setup();
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalled();
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(
+      screen.getByRole('heading', { name: 'Current color: n/a' })
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Current color: 12')).not.toBeInTheDocument();
   });
 });

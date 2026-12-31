@@ -130,7 +130,17 @@ describe('useArtworkSearch hook', () => {
     (fetch as jest.Mock).mockImplementation(() => {
       return Promise.resolve({
         ok: true,
-        json: () => Promise.resolve({ data: [], pagination: null }),
+        json: () =>
+          Promise.resolve({
+            data: [],
+            pagination: {
+              total: 0,
+              limit: 12,
+              offset: 0,
+              total_pages: 0,
+              current_page: 1,
+            },
+          }),
       });
     });
 
@@ -141,7 +151,16 @@ describe('useArtworkSearch hook', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
-      expect(result.current.data).toStrictEqual({ data: [], pagination: null });
+      expect(result.current.data).toStrictEqual({
+        data: [],
+        pagination: {
+          total: 0,
+          limit: 12,
+          offset: 0,
+          total_pages: 0,
+          current_page: 1,
+        },
+      });
     });
   });
 

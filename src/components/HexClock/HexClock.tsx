@@ -4,11 +4,9 @@ import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 
 import Header from '../../components/Header/Header';
+import fetchJson from '../../hooks/fetchJson';
+import { invalidJson, isRecord } from '../../hooks/jsonParse';
 import styles from './HexClock.module.css';
-
-interface ColorApiResponse {
-  name: { value: string };
-}
 
 const padToTwoDigits = (value: number) => String(value).padStart(2, '0');
 
@@ -28,11 +26,18 @@ const subscribeToSeconds = (onTick: () => void) => {
   };
 };
 
-const fetchColorName = async (hex: string) => {
-  const response = await fetch(`https://www.thecolorapi.com/id?hex=${hex}`);
-  const data = (await response.json()) as ColorApiResponse;
-  return data.name.value;
+const parseColorName = (value: unknown): string => {
+  if (!isRecord(value) || !isRecord(value.name)) {
+    return invalidJson();
+  }
+  if (typeof value.name.value !== 'string') {
+    return invalidJson();
+  }
+  return value.name.value;
 };
+
+const fetchColorName = (hex: string) =>
+  fetchJson(`https://www.thecolorapi.com/id?hex=${hex}`, parseColorName);
 
 const HexClock = () => {
   const time = useSyncExternalStore<string | null>(
