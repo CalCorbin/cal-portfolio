@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CalCorbin/furbot</title>
+  </head>
+  <body>
+    <header>
+      <strong>
+        <a
+          data-testid="repo-name-link"
+          href="/CalCorbin/furbot"
+          >furbot</a
+        >
+      </strong>
+      <span data-testid="repo-visibility-label">Public</span>
+    </header>
+    <article>
+      <h1>Furbot the Discord Bot</h1>
+      <h2>How to Run Locally</h2>
+      <ol>
+        <li>Pull down repo.</li>
+        <li>Run <code>npm install</code> to install dependencies.</li>
+        <li>Get token from Cal or Discord.</li>
+        <li>Add token to <code>.env</code> file.</li>
+        <li>
+          Once token is added, run <code>npm run start</code> to start the bot.
+        </li>
+      </ol>
+      <h2>Updating Slash Commands</h2>
+      <ol>
+        <li>Add new slash commands to <code>commands/utility</code>.</li>
+        <li>
+          Run <code>npm run deploycommands</code> to deploy the commands to
+          Discord.
+        </li>
+      </ol>
+      <h2>Linting</h2>
+      <ol>
+        <li>Run <code>npm run lint</code> to lint the code.</li>
+      </ol>
+    </article>
+  </body>
+</html>
