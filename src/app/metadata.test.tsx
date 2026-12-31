@@ -1,7 +1,11 @@
+import { readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
 import { render } from '@testing-library/react';
 
 import { metadata as catChat } from './catchat/page';
 import { metadata as chicagoArt } from './chicago-art/page';
+import { metadata as chicagoArtSearch } from './chicago-art/search/page';
 import { metadata as hexClock } from './hexclock/page';
 import { metadata as mineSweeper } from './minesweeper/page';
 import LandingPage, { metadata as landing } from './page';
@@ -11,11 +15,66 @@ import { metadata as ticTacToe } from './tictactoe/page';
 
 import type { Metadata } from 'next';
 
+const APP_DIR = __dirname;
+const REPO_ROOT = join(APP_DIR, '..', '..');
+
+const pageFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return pageFiles(path);
+    return entry.name === 'page.tsx' ? [path] : [];
+  });
+
+const repoPath = (file: string) => relative(REPO_ROOT, file);
+
+const modulePath = (file: string) =>
+  `./${relative(APP_DIR, file)
+    .replaceAll('\\', '/')
+    .replace(/\.tsx$/, '')}`;
+
+const titleText = (title: Metadata['title']): string => {
+  if (typeof title === 'string') return title.trim();
+  if (title && typeof title === 'object') {
+    if ('absolute' in title && typeof title.absolute === 'string') {
+      return title.absolute.trim();
+    }
+    if ('default' in title && typeof title.default === 'string') {
+      return title.default.trim();
+    }
+  }
+  return '';
+};
+
+const discoveredPages = pageFiles(APP_DIR)
+  .map((file) => [repoPath(file), file] as const)
+  .sort(([left], [right]) => left.localeCompare(right));
+
 describe('page metadata', () => {
+  it.each(discoveredPages)(
+    '%s exports metadata with a title',
+    async (file, absolutePath) => {
+      const loaded = (await import(modulePath(absolutePath))) as {
+        metadata?: Metadata;
+      };
+      const title = titleText(loaded.metadata?.title);
+
+      if (!title) {
+        throw new Error(`export const metadata with a title from ${file}`);
+      }
+
+      expect(title.length).toBeGreaterThan(0);
+    }
+  );
+
   it.each<[string, Metadata, string]>([
     ['/', landing, 'Cal Corbin | Senior Software Engineer'],
     ['/catchat', catChat, 'Cat Chat'],
     ['/chicago-art', chicagoArt, 'Chicago Art Institute Explorer'],
+    [
+      '/chicago-art/search',
+      chicagoArtSearch,
+      'Chicago Art Search | Cal Corbin',
+    ],
     ['/hexclock', hexClock, 'HexClock | Cal Corbin'],
     ['/minesweeper', mineSweeper, 'Mine Sweeper | Cal Corbin'],
     ['/resume', resume, 'Résumé | Cal Corbin'],
@@ -58,6 +117,10 @@ describe('page metadata', () => {
         ],
       },
     });
+  });
+
+  it('keeps the query-driven Chicago Art search page out of the index', () => {
+    expect(chicagoArtSearch.robots).toEqual({ index: false });
   });
 
   it('lets search engines index and follow the Rite Order case study', () => {
