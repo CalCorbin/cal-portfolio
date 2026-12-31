@@ -1,3 +1,33 @@
 # Ignore artifacts:
+.next
+out
 build
 coverage
+.firebase
+package-lock.json
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Cypress generated output
+cypress/videos
+cypress/screenshots
+cypress/downloads
+
+# Public binaries
+public/**/*.ico
+public/**/*.jpg
+public/**/*.jpeg
+public/**/*.png
+public/**/*.gif
+public/**/*.webp
+public/**/*.pdf
+public/**/*.woff
+public/**/*.woff2
+public/**/*.ttf
+public/**/*.otf
+public/**/*.mp4
+public/**/*.webm
+
+# Vendored agent skills and design tooling
+.claude
+.impeccable

@@ -8,5 +8,5 @@ _If applicable, include screen captures of expected & actual behavior._
 
 **Checklist**
 
-* [ ] `eslint` and `prettier` have been run
-* [ ] Tests are included if applicable
+- [ ] `eslint` and `prettier` have been run
+- [ ] Tests are included if applicable
