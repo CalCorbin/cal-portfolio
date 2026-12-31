@@ -20,7 +20,7 @@ The site is itself a collection of working, interactive projects. Visitors play 
 
 ## Operating Context
 
-Hosted on Firebase Hosting as a statically exported Next.js site. Every pull request gets an ephemeral Firebase preview with Cypress end-to-end checks.
+Hosted on Firebase Hosting as a statically exported Next.js site. Same-repo pull requests get an ephemeral Firebase preview with Cypress end-to-end checks. Dependabot and fork pull requests run Cypress against a local production build.
 
 ## Capabilities and Constraints
 

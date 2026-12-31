@@ -36,9 +36,9 @@ Do the following before creating a pull request.
 - To test locally, run `npm run test:e2e`. These will run on your running local server.
 - These are true end to end tests, they should cover a very basic user path.
     - If you think a test belongs in a component or unit test, then it probably does. These e2e should be used sparingly.
-- Each pull request will trigger an end to end test on the PR. This test will run on the PR's preview URL.
+- Each pull request will trigger an end to end test on the PR. Same-repo pull requests run this test on the PR's Firebase preview URL. Dependabot and fork pull requests run it against a local production build.
 - The test will check to ensure all pages are loading correctly.
-- These are ephemeral environments generated in Firebase and will be deleted after the PR is closed.
+- Same-repo preview environments are ephemeral Firebase channels and will be deleted after the PR is closed.
 - If the test fails:
     - Check the logs in the PR to see what failed.
     - If the test failed due to a bug in the code, fix the bug and push the changes to the PR.
