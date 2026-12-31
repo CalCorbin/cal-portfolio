@@ -36,7 +36,7 @@ jobs:
     steps:
       # [Step 1] Check out the PR's source code
       - name: "🛒/  Checkout Repository"
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       # [Step 2] Set up Node.js and restore the npm cache keyed on the lockfile
       - name: "🟢/  Setup Node.js"
